@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>해양마루 — 신선한 수산물 산지 직배송 V2</title>
+  <link rel="stylesheet" href="style-v2.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ============================================================
+     HEADER — 전체 카테고리 드롭다운 포함
+     ============================================================ -->
+<header class="header" id="header">
+  <div class="container header__inner">
+
+    <!-- 전체 카테고리 드롭다운 -->
+    <button class="cat-trigger" id="catTrigger" aria-expanded="false" aria-controls="catDropdown">
+      <span class="cat-trigger__icon">☰</span>
+      전체카테고리
+    </button>
+
+    <!-- Logo -->
+    <a href="#" class="logo">
+      <span class="logo__icon">🌊</span>
+      <span class="logo__text">해양마루</span>
+    </a>
+
+    <!-- Nav -->
+    <nav class="nav">
+      <a href="#featured">추천 상품</a>
+      <a href="#season">이달의 수산물</a>
+      <a href="#origin">산지 직배송</a>
+      <a href="#review">고객 후기</a>
+    </nav>
+
+    <!-- Actions -->
+    <div class="header__actions">
+      <button class="btn-icon" aria-label="검색">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <button class="btn-icon" aria-label="장바구니">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <a href="#" class="btn btn--outline btn--sm">로그인</a>
+    </div>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="메뉴">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <!-- 드롭다운 패널 -->
+  <div class="cat-dropdown" id="catDropdown" role="menu">
+    <div class="container">
+      <div class="cat-dropdown__inner">
+        <div class="cat-dropdown-item" onclick="filterCategory('fish')">
+          <span class="cat-dropdown-item__emoji">🐟</span>
+          <span class="cat-dropdown-item__name">생선류</span>
+          <span class="cat-dropdown-item__sub">광어·우럭·방어</span>
+        </div>
+        <div class="cat-dropdown-item" onclick="filterCategory('shrimp')">
+          <span class="cat-dropdown-item__emoji">🦐</span>
+          <span class="cat-dropdown-item__name">새우·갑각류</span>
+          <span class="cat-dropdown-item__sub">대하·게·랍스터</span>
+        </div>
+        <div class="cat-dropdown-item" onclick="filterCategory('shellfish')">
+          <span class="cat-dropdown-item__emoji">🦪</span>
+          <span class="cat-dropdown-item__name">조개·패류</span>
+          <span class="cat-dropdown-item__sub">전복·굴·홍합</span>
+        </div>
+        <div class="cat-dropdown-item" onclick="filterCategory('mollusks')">
+          <span class="cat-dropdown-item__emoji">🐙</span>
+          <span class="cat-dropdown-item__name">연체류</span>
+          <span class="cat-dropdown-item__sub">문어·오징어·낙지</span>
+        </div>
+        <div class="cat-dropdown-item" onclick="filterCategory('seaweed')">
+          <span class="cat-dropdown-item__emoji">🌊</span>
+          <span class="cat-dropdown-item__name">해조류</span>
+          <span class="cat-dropdown-item__sub">미역·다시마·김</span>
+        </div>
+        <div class="cat-dropdown-item" onclick="filterCategory('dried')">
+          <span class="cat-dropdown-item__emoji">🥫</span>
+          <span class="cat-dropdown-item__name">건어물·가공품</span>
+          <span class="cat-dropdown-item__sub">멸치·황태·명란</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero">
+  <div class="hero__bg">
+    <div class="hero__wave hero__wave--1"></div>
+    <div class="hero__wave hero__wave--2"></div>
+    <div class="hero__wave hero__wave--3"></div>
+  </div>
+  <div class="container hero__content">
+    <p class="hero__badge">🦞 오늘 잡아 오늘 배송 — 산지 직거래</p>
+    <h1 class="hero__title">
+      산지에서 바로<br />
+      <span class="highlight">신선한 수산물</span>을<br />
+      식탁까지
+    </h1>
+    <p class="hero__desc">
+      제주·통영·여수·완도의 어민들이 직접 잡아 올린<br />
+      최상급 수산물을 당일 수확 당일 배송해 드립니다.
+    </p>
+    <div class="hero__cta">
+      <a href="#featured" class="btn btn--primary btn--lg">지금 주문하기</a>
+      <a href="#origin"   class="btn btn--ghost  btn--lg">산지 알아보기</a>
+    </div>
+    <!-- 통계 4개 -->
+    <div class="hero__stats">
+      <div class="stat"><strong>12,000+</strong><span>누적 고객</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>98%</strong><span>만족도</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>당일</strong><span>산지 직배송</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>4곳</strong><span>산지 파트너</span></div>
+    </div>
+  </div>
+  <div class="hero__fish-decoration">
+    <div class="fish fish--1">🐠</div>
+    <div class="fish fish--2">🦐</div>
+    <div class="fish fish--3">🦀</div>
+    <div class="fish fish--4">🐙</div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     TRUST BAR
+     ============================================================ -->
+<section class="trust-bar">
+  <div class="container trust-bar__inner">
+    <div class="trust-item">
+      <span class="trust-item__icon">🧊</span>
+      <div>
+        <strong>냉장·냉동 전용 포장</strong>
+        <p>드라이아이스 + 스티로폼 전용 박스</p>
+      </div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-item__icon">🚚</span>
+      <div>
+        <strong>오전 11시 전 주문 당일 출고</strong>
+        <p>전국 익일 배송, 일부 지역 당일 가능</p>
+      </div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-item__icon">🔄</span>
+      <div>
+        <strong>100% 교환·환불 보장</strong>
+        <p>품질 이상 시 즉시 수거·재배송</p>
+      </div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-item__icon">🌿</span>
+      <div>
+        <strong>HACCP 인증 파트너 어가</strong>
+        <p>위생·안전 인증 산지만 엄선</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     당일특가 미니배너  [신규]
+     ============================================================ -->
+<section class="flash-sale">
+  <div class="container">
+    <div class="flash-sale__head">
+      <div class="flash-sale__title">
+        ⚡ 오늘의 특가
+        <span class="flash-sale__badge">TODAY ONLY</span>
+      </div>
+      <div class="flash-sale__timer">
+        <span>종료까지</span>
+        <span class="timer-unit" id="timer-h">08</span>
+        <span class="timer-sep">:</span>
+        <span class="timer-unit" id="timer-m">42</span>
+        <span class="timer-sep">:</span>
+        <span class="timer-unit" id="timer-s">17</span>
+      </div>
+    </div>
+
+    <div class="flash-sale__grid">
+      <div class="flash-card">
+        <div class="flash-card__emoji">🐟</div>
+        <div class="flash-card__info">
+          <span class="flash-card__origin">제주산</span>
+          <div class="flash-card__name">제주 자연산 광어 (회용 1kg)</div>
+          <div class="flash-card__price">
+            <s>68,000원</s>
+            <strong>45,900원</strong>
+            <span>32%↓</span>
+          </div>
+          <button class="flash-card__btn" onclick="addToCart(this)">지금 구매</button>
+        </div>
+      </div>
+
+      <div class="flash-card">
+        <div class="flash-card__emoji">🦀</div>
+        <div class="flash-card__info">
+          <span class="flash-card__origin">통영산</span>
+          <div class="flash-card__name">통영 활 꽃게 암게 (1kg)</div>
+          <div class="flash-card__price">
+            <s>38,000원</s>
+            <strong>26,600원</strong>
+            <span>30%↓</span>
+          </div>
+          <button class="flash-card__btn" onclick="addToCart(this)">지금 구매</button>
+        </div>
+      </div>
+
+      <div class="flash-card">
+        <div class="flash-card__emoji">🦑</div>
+        <div class="flash-card__info">
+          <span class="flash-card__origin">여수산</span>
+          <div class="flash-card__name">여수 생물 오징어 (5마리)</div>
+          <div class="flash-card__price">
+            <s>24,000원</s>
+            <strong>16,800원</strong>
+            <span>30%↓</span>
+          </div>
+          <button class="flash-card__btn" onclick="addToCart(this)">지금 구매</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     CATEGORY — 탭 + 상품 필터링  [업그레이드]
+     ============================================================ -->
+<section class="section category" id="category">
+  <div class="container">
+    <h2 class="section__title">카테고리별 상품</h2>
+    <p class="section__sub">원하는 카테고리를 선택하면 상품을 바로 확인할 수 있어요</p>
+
+    <!-- 탭 -->
+    <div class="category-tabs" role="tablist">
+      <button class="category-tab active" data-tab="all"       role="tab" aria-selected="true">
+        <span class="category-tab__emoji">🌊</span> 전체
+      </button>
+      <button class="category-tab" data-tab="fish"      role="tab"><span class="category-tab__emoji">🐟</span> 생선류</button>
+      <button class="category-tab" data-tab="shrimp"    role="tab"><span class="category-tab__emoji">🦐</span> 새우·갑각류</button>
+      <button class="category-tab" data-tab="shellfish" role="tab"><span class="category-tab__emoji">🦪</span> 조개·패류</button>
+      <button class="category-tab" data-tab="mollusks"  role="tab"><span class="category-tab__emoji">🐙</span> 연체류</button>
+      <button class="category-tab" data-tab="seaweed"   role="tab"><span class="category-tab__emoji">🌿</span> 해조류</button>
+      <button class="category-tab" data-tab="dried"     role="tab"><span class="category-tab__emoji">🥫</span> 건어물</button>
+    </div>
+
+    <!-- 전체 패널 -->
+    <div class="category-panel active" data-panel="all">
+      <div class="category-panel__grid">
+        <div class="product-card" data-category="fish">
+          <div class="product-card__badge">BEST</div>
+          <div class="product-card__img">🐟</div>
+          <div class="product-card__body">
+            <span class="product-card__origin">제주산</span>
+            <h3>제주 자연산 광어</h3>
+            <div class="product-card__rating">
+              <span class="product-card__stars">★★★★★</span>
+              <span class="product-card__review-count">(312)</span>
+            </div>
+            <div class="product-card__price"><s>68,000원</s><strong>54,000원</strong><span class="discount">20%↓</span></div>
+            <div class="product-card__shipping">🚚 무료배송</div>
+            <button class="product-card__btn" onclick="addToCart(this)">장바구니 담기</button>
+          </div>
+        </div>
+        <div class="product-card" data-category="shellfish">
+          <div class="product-card__badge product-card__badge--new">NEW</div>
+          <div class="product-card__img">🦪</div>
+          <div class="product-card__body">
+            <span class="product-card__origin">완도산</span>
+            <h3>완도 활 전복 (특대)</h3>
+            <div class="product-card__rating">
+              <span class="product-card__stars">★★★★★</span>
+              <span class="product-card__review-count">(198)</span>
+            </div>
+            <div class="product-card__price"><strong>42,000원</strong></div>
+            <div class="product-card__shipping">🚚 무료배송</div>
+            <button class="product-card__btn" onclick="addToCart(this)">장바구니 담기</button>
+          </div>
+        </div>
+        <div class="product-card" data-category="shrimp">
+          <div class="product-card__img">🦀</div>
+          <div class="product-card__body">
+            <span class="product-card__origin">통영산</span>
+            <h3>통영 살아있는 꽃게</h3>
+            <div class="product-card__rating">
+              <span class="product-card__stars">★★★★☆</span>
+              <span class="product-card__review-count">(87)</span>
+            </div>
+            <div class="product-card__price"><s>38,000원</s><strong>29,800원</strong><span class="discount">21%↓</span></div>
+            <div class="product-card__shipping product-card__shipping--today">⚡ 당일배송</div>
+            <button class="product-card__btn" onclick="addToCart(this)">장바구니 담기</button>
+          </div>
+        </div>
+        <div class="product-card" data-category="mollusks">
+          <div class="product-card__img">🐙</div>
+          <div class="product-card__body">
+            <span class="product-card__origin">여수산</span>
+            <h3>여수 자연산 낙지</h3>
+            <div class="product-card__rating">
+              <span class="product-card__stars">★★★★★</span>
+              <span class="product-card__review-count">(145)</span>
+            </div>
+            <div class="product-card__price"><strong>35,000원</strong></div>
+            <div class="product-card__shipping">🚚 무료배송</div>
+            <button class="product-card__btn" onclick="addToCart(this)">장바구니 담기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 생선류 패널 -->
+    <div class="category-panel" data-panel="fish">
+      <div class="category-panel__grid">
+        <div class="product-card" data-category="fish">
+          <div class="product-card__badge">BEST</div>
+          <div class="product-card__img">🐟</div>
+          <div class="product-card__body">
+            <span class="product-card__origin">제주산</span>
+            <h3>제주 자연산 광어</h3>
+            <div class="product-card__rating"><span class="product-card__stars">★★★★★</span><span class="product-card__review-count">(312)</span></div>
+            <div class="product-card__price"><s>68,000원</s><strong>54,000원</strong><span class="discount">20%↓</span></div>
+            <div class="product-card__shipping">🚚 무료배송</div>
+            <button class="product-card__btn" onclick="addToCart(this)">장바구니 담기</button>
+          </div>
+        </div>
+        <div class="product-card" data-category="fish">
+          <div class="product-card__img">🐡</div>
+          <div class="product-card__body">
+            <span class="product-card__origin">제주산</span>
+            <h3>제주 방어 (대)</h3>
+            <div class="product-card__rating"><span class="product-card__stars">★★★★★</span><span class="product-card__review-count">(203)</span></div>
+            <div class="product-card__price"><s>55,000원</s><strong>44,000원</strong><span class="discount">20%↓</span></div>
+            <div class="product-card__shipping">🚚 무료배송</div>
+            <button class="product-card__btn" onclick="addToCart(this)">장바구니 담기</button>
+          </div>
+        </div>
+        <div class="product-card" data-category="fish">
+          <div class="product-card__img">🐠</div>
+          <div class="product-card__body">
+            <span class="product-card__origin">통영산</span>
+            <h3>통영 우럭 (살아있는)</h3>
+            <div class="product-card__rating"><span class="product-card__stars">★★★★☆</span><span class="product-card__review-count">(76)</span></div>
+            <div class="product-card__price"><strong>32,000원</strong></div>
+            <div class="product-card__shipping product-card__shipping--today">⚡ 당일배송</div>
+            <button class="product-card__btn" onclick="addToCart(this)">장바구니 담기</button>
+          </div>
+        </div>
+        <div class="product-card" data-category="fish">
+          <div class="product-card__img">🐟</div>
+          <div class="product-card__body">
+            <span class="product-card__origin">여수산</span>
+            <h3>여수 갈치 (대 5마리)</h3>
+            <div class="product-card__rating"><span class="product-card__stars">★★★★★</span><span class="product-card__review-count">(189)</span></div>
+            <div class="product-card__price"><s>42,000원</s><strong>33,600원</strong><span class="discount">20%↓</span></div>
+            <div class="product-card__shipping">🚚 무료배송</div>
+            <button class="product-card__btn" onclick="addToCart(this)">장바구니 담기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 새우·갑각류 패널 -->
+    <div class="category-panel" data-panel="shrimp">
+      <div class="category-panel__grid">
+        <div class="product-card" data-category="shrimp">
+          <div class="product-card__img">🦐</div>
+          <div class="product-card__body">
+            <span class="product-card__origin">통영산</span>
+            <h3>통영 생 대하 (1kg)</h3>
+            <div class="product-card__rating"><span class="product-card__stars">★★★★★</span><span class="product-card__review-count">(241)</span></div>
+            <div class="product-card__price"><s>32,000원</s><strong>25,600원</strong><span class="discount">20%↓</span></div>
+            <div class="product-card__shipping">🚚 무료배송</div>
+            <button class="product-card__btn" onclick="addToCart(this)">장바구니 담기</button>
+          </div>
+        </div>
+        <div class="product-card" data-category="shrimp">
+          <div class="product-card__img">🦀</div>
+          <div class="product-card__body">
+            <span class="product-card__origin">통영산</span>
+            <h3>통영 활 꽃게 암게</h3>
+            <div class="product-card__rating"><span class="product-card__stars">★★★★☆</span><span class="product-card__review-count">(87)</span></div>
+            <div class="product-card__price"><s>38,000원</s><strong>29,800원</strong><span class="discount">21%↓</span></div>
+            <div class="product-card__shipping product-card__shipping--today">⚡ 당일배송</div>
+            <button class="product-card__btn" onclick="addToCart(this)">장바구니 담기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 조개·패류 패널 -->
+    <div class="category-panel" data-panel="shellfish">
+      <div class="category-panel__grid">
+        <div class="product-card" data-category="shellfish">
+          <div class="product-card__badge product-card__badge--new">NEW</div>
+          <div class="product-card__img">🦪</div>
+          <div class="product-card__body">
+            <span class="product-card__origin">완도산</span>
+            <h3>완도 활 전복 (특대)</h3>
+            <div class="product-card__rating"><span class="product-card__stars">★★★★★</span><span class="product-card__review-count">(198)</span></div>
+            <div class="product-card__price"><strong>42,000원</strong></div>
+            <div class="product-card__shipping">🚚 무료배송</div>
+            <button class="product-card__btn" onclick="addToCart(this)">장바구니 담기</button>
+          </div>
+        </div>
+        <div class="product-card" data-category="shellfish">
+          <div class="product-card__img">🦪</div>
+          <div class="product-card__body">
+            <span class="product-card__origin">통영산</span>
+            <h3>통영 생굴 (1kg)</h3>
+            <div class="product-card__rating"><span class="product-card__stars">★★★★★</span><span class="product-card__review-count">(326)</span></div>
+            <div class="product-card__price"><strong>18,000원</strong></div>
+            <div class="product-card__shipping">🚚 무료배송</div>
+            <button class="product-card__btn" onclick="addToCart(this)">장바구니 담기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 연체류 패널 -->
+    <div class="category-panel" data-panel="mollusks">
+      <div class="category-panel__grid">
+        <div class="product-card" data-category="mollusks">
+          <div class="product-card__img">🐙</div>
+          <div class="product-card__body">
+            <span class="product-card__origin">여수산</span>
+            <h3>여수 자연산 낙지</h3>
+            <div class="product-card__rating"><span class="product-card__stars">★★★★★</span><span class="product-card__review-count">(145)</span></div>
+            <div class="product-card__price"><strong>35,000원</strong></div>
+            <div class="product-card__shipping">🚚 무료배송</div>
+            <button class="product-card__btn" onclick="addToCart(this)">장바구니 담기</button>
+          </div>
+        </div>
+        <div class="product-card" data-category="mollusks">
+          <div class="product-card__img">🦑</div>
+          <div class="product-card__body">
+            <span class="product-card__origin">여수산</span>
+            <h3>여수 생물 오징어 (5마리)</h3>
+            <div class="product-card__rating"><span class="product-card__stars">★★★★☆</span><span class="product-card__review-count">(112)</span></div>
+            <div class="product-card__price"><s>24,000원</s><strong>19,200원</strong><span class="discount">20%↓</span></div>
+            <div class="product-card__shipping">🚚 무료배송</div>
+            <button class="product-card__btn" onclick="addToCart(this)">장바구니 담기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 해조류 패널 -->
+    <div class="category-panel" data-panel="seaweed">
+      <div class="category-panel__grid">
+        <div class="product-card" data-category="seaweed">
+          <div class="product-card__img">🌿</div>
+          <div class="product-card__body">
+            <span class="product-card__origin">완도산</span>
+            <h3>완도 생미역 (1kg)</h3>
+            <div class="product-card__rating"><span class="product-card__stars">★★★★★</span><span class="product-card__review-count">(267)</span></div>
+            <div class="product-card__price"><strong>8,900원</strong></div>
+            <div class="product-card__shipping">🚚 무료배송</div>
+            <button class="product-card__btn" onclick="addToCart(this)">장바구니 담기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 건어물 패널 -->
+    <div class="category-panel" data-panel="dried">
+      <div class="category-panel__grid">
+        <div class="product-card" data-category="dried">
+          <div class="product-card__img">🥫</div>
+          <div class="product-card__body">
+            <span class="product-card__origin">완도산</span>
+            <h3>완도 국물용 멸치 (500g)</h3>
+            <div class="product-card__rating"><span class="product-card__stars">★★★★★</span><span class="product-card__review-count">(412)</span></div>
+            <div class="product-card__price"><strong>12,000원</strong></div>
+            <div class="product-card__shipping">🚚 무료배송</div>
+            <button class="product-card__btn" onclick="addToCart(this)">장바구니 담기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     FEATURED — 이번 주 추천 상품 (8개, 별점 포함)  [업그레이드]
+     ============================================================ -->
+<section class="section featured" id="featured">
+  <div class="container">
+    <div class="section__header">
+      <div>
+        <h2 class="section__title">이번 주 추천 상품</h2>
+        <p class="section__sub">제철 맞은 최고 품질 수산물을 특가로 만나보세요</p>
+      </div>
+      <a href="#" class="btn btn--outline btn--sm">전체 보기</a>
+    </div>
+
+    <div class="products__grid">
+
+      <div class="product-card product-card--hot">
+        <div class="product-card__badge">BEST</div>
+        <div class="product-card__img">🐠</div>
+        <div class="product-card__body">
+          <span class="product-card__origin">제주산</span>
+          <h3>제주 자연산 광어</h3>
+          <p class="product-card__desc">청정 제주 최상급 사이즈, 회용 적합</p>
+          <div class="product-card__rating"><span class="product-card__stars">★★★★★</span><span class="product-card__review-count">(312)</span></div>
+          <div class="product-card__price"><s>68,000원</s><strong>54,000원</strong><span class="discount">20%↓</span></div>
+          <div class="product-card__shipping">🚚 무료배송</div>
+          <button class="product-card__btn" onclick="addToCart(this)">장바구니 담기</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-card__badge product-card__badge--new">NEW</div>
+        <div class="product-card__img">🦪</div>
+        <div class="product-card__body">
+          <span class="product-card__origin">완도산</span>
+          <h3>완도 활 전복 (특대)</h3>
+          <p class="product-card__desc">3년 이상 자연 숙성, 한 마리 150g 이상</p>
+          <div class="product-card__rating"><span class="product-card__stars">★★★★★</span><span class="product-card__review-count">(198)</span></div>
+          <div class="product-card__price"><strong>42,000원</strong></div>
+          <div class="product-card__shipping">🚚 무료배송</div>
+          <button class="product-card__btn" onclick="addToCart(this)">장바구니 담기</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-card__img">🦀</div>
+        <div class="product-card__body">
+          <span class="product-card__origin">통영산</span>
+          <h3>통영 살아있는 꽃게</h3>
+          <p class="product-card__desc">암꽃게 선별, 꽃게찜·꽃게탕 최적</p>
+          <div class="product-card__rating"><span class="product-card__stars">★★★★☆</span><span class="product-card__review-count">(87)</span></div>
+          <div class="product-card__price"><s>38,000원</s><strong>29,800원</strong><span class="discount">21%↓</span></div>
+          <div class="product-card__shipping product-card__shipping--today">⚡ 당일배송</div>
+          <button class="product-card__btn" onclick="addToCart(this)">장바구니 담기</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-card__img">🐙</div>
+        <div class="product-card__body">
+          <span class="product-card__origin">여수산</span>
+          <h3>여수 자연산 낙지</h3>
+          <p class="product-card__desc">갯벌에서 직접 잡은 활 낙지</p>
+          <div class="product-card__rating"><span class="product-card__stars">★★★★★</span><span class="product-card__review-count">(145)</span></div>
+          <div class="product-card__price"><strong>35,000원</strong></div>
+          <div class="product-card__shipping">🚚 무료배송</div>
+          <button class="product-card__btn" onclick="addToCart(this)">장바구니 담기</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-card__badge product-card__badge--sale">SALE</div>
+        <div class="product-card__img">🐡</div>
+        <div class="product-card__body">
+          <span class="product-card__origin">제주산</span>
+          <h3>제주 방어 (대)</h3>
+          <p class="product-card__desc">겨울 제철 방어, 기름진 살코기</p>
+          <div class="product-card__rating"><span class="product-card__stars">★★★★★</span><span class="product-card__review-count">(203)</span></div>
+          <div class="product-card__price"><s>55,000원</s><strong>44,000원</strong><span class="discount">20%↓</span></div>
+          <div class="product-card__shipping">🚚 무료배송</div>
+          <button class="product-card__btn" onclick="addToCart(this)">장바구니 담기</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-card__img">🦐</div>
+        <div class="product-card__body">
+          <span class="product-card__origin">통영산</span>
+          <h3>통영 생 대하 (1kg)</h3>
+          <p class="product-card__desc">싱싱한 활 새우, 새우구이·찜 최적</p>
+          <div class="product-card__rating"><span class="product-card__stars">★★★★★</span><span class="product-card__review-count">(241)</span></div>
+          <div class="product-card__price"><s>32,000원</s><strong>25,600원</strong><span class="discount">20%↓</span></div>
+          <div class="product-card__shipping">🚚 무료배송</div>
+          <button class="product-card__btn" onclick="addToCart(this)">장바구니 담기</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-card__img">🦑</div>
+        <div class="product-card__body">
+          <span class="product-card__origin">여수산</span>
+          <h3>여수 생물 오징어 (5마리)</h3>
+          <p class="product-card__desc">당일 어획 생물, 회·볶음 모두 가능</p>
+          <div class="product-card__rating"><span class="product-card__stars">★★★★☆</span><span class="product-card__review-count">(112)</span></div>
+          <div class="product-card__price"><s>24,000원</s><strong>19,200원</strong><span class="discount">20%↓</span></div>
+          <div class="product-card__shipping">🚚 무료배송</div>
+          <button class="product-card__btn" onclick="addToCart(this)">장바구니 담기</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-card__badge product-card__badge--season">제철</div>
+        <div class="product-card__img">🌿</div>
+        <div class="product-card__body">
+          <span class="product-card__origin">완도산</span>
+          <h3>완도 생미역 (1kg)</h3>
+          <p class="product-card__desc">4월 제철 미역, 국·무침 최고</p>
+          <div class="product-card__rating"><span class="product-card__stars">★★★★★</span><span class="product-card__review-count">(267)</span></div>
+          <div class="product-card__price"><strong>8,900원</strong></div>
+          <div class="product-card__shipping">🚚 무료배송</div>
+          <button class="product-card__btn" onclick="addToCart(this)">장바구니 담기</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     이달의 수산물  [신규]
+     ============================================================ -->
+<section class="section season" id="season">
+  <div class="container">
+    <div class="section__header">
+      <div>
+        <h2 class="section__title">이달의 수산물</h2>
+        <p class="section__sub">4월 제철을 맞은 수산물을 만나보세요</p>
+      </div>
+    </div>
+
+    <!-- 탭 -->
+    <div class="season__tabs" role="tablist">
+      <button class="season__tab active" data-season="flounder" role="tab">
+        <span class="season__tab__emoji">🐟</span> 4월 광어
+      </button>
+      <button class="season__tab" data-season="abalone" role="tab">
+        <span class="season__tab__emoji">🦪</span> 4월 전복
+      </button>
+      <button class="season__tab" data-season="crab" role="tab">
+        <span class="season__tab__emoji">🦀</span> 4월 꽃게
+      </button>
+      <button class="season__tab" data-season="seaweed" role="tab">
+        <span class="season__tab__emoji">🌿</span> 4월 미역</button>
+    </div>
+
+    <!-- 패널 — 광어 -->
+    <div class="season__panel active" data-season="flounder">
+      <div class="season__desc-area">
+        <div class="season__eyebrow">April Season</div>
+        <div class="season__title">4월 광어<br />지금이 제일 맛있어요</div>
+        <p class="season__body">봄철 수온이 오르면서 광어의 살이 두꺼워지고 지방이 올라 특유의 고소함이 최고조에 달합니다. 회·조림·구이 어떤 방법으로도 훌륭한 맛을 냅니다.</p>
+        <div class="season__tags">
+          <span class="season__tag">4월 최고 맛</span>
+          <span class="season__tag">단백질 풍부</span>
+          <span class="season__tag">회·조림·구이</span>
+          <span class="season__tag">제주 자연산</span>
+        </div>
+        <a href="#featured" class="btn btn--primary">광어 전체 보기</a>
+      </div>
+      <div class="season__products">
+        <div class="product-card">
+          <div class="product-card__badge">제철</div>
+          <div class="product-card__img">🐠</div>
+          <div class="product-card__body">
+            <span class="product-card__origin">제주산</span>
+            <h3>제주 자연산 광어 (회용)</h3>
+            <div class="product-card__rating"><span class="product-card__stars">★★★★★</span><span class="product-card__review-count">(312)</span></div>
+            <div class="product-card__price"><s>68,000원</s><strong>54,000원</strong><span class="discount">20%↓</span></div>
+            <div class="product-card__shipping">🚚 무료배송</div>
+            <button class="product-card__btn" onclick="addToCart(this)">장바구니 담기</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-card__img">🐟</div>
+          <div class="product-card__body">
+            <span class="product-card__origin">제주산</span>
+            <h3>제주 광어 손질 필렛</h3>
+            <div class="product-card__rating"><span class="product-card__stars">★★★★☆</span><span class="product-card__review-count">(96)</span></div>
+            <div class="product-card__price"><strong>38,000원</strong></div>
+            <div class="product-card__shipping product-card__shipping--today">⚡ 당일배송</div>
+            <button class="product-card__btn" onclick="addToCart(this)">장바구니 담기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 패널 — 전복 -->
+    <div class="season__panel" data-season="abalone">
+      <div class="season__desc-area">
+        <div class="season__eyebrow">April Season</div>
+        <div class="season__title">4월 전복<br />봄 향기가 가득</div>
+        <p class="season__body">봄철 전복은 해조류를 먹고 자라 특유의 향이 진하고 살이 탄탄합니다. 전복죽·전복구이·전복찜 어디에도 활용도가 높습니다.</p>
+        <div class="season__tags">
+          <span class="season__tag">봄 특선</span><span class="season__tag">타우린 풍부</span><span class="season__tag">완도 3년산</span>
+        </div>
+        <a href="#featured" class="btn btn--primary">전복 전체 보기</a>
+      </div>
+      <div class="season__products">
+        <div class="product-card">
+          <div class="product-card__badge product-card__badge--new">NEW</div>
+          <div class="product-card__img">🦪</div>
+          <div class="product-card__body">
+            <span class="product-card__origin">완도산</span>
+            <h3>완도 활 전복 (특대)</h3>
+            <div class="product-card__rating"><span class="product-card__stars">★★★★★</span><span class="product-card__review-count">(198)</span></div>
+            <div class="product-card__price"><strong>42,000원</strong></div>
+            <div class="product-card__shipping">🚚 무료배송</div>
+            <button class="product-card__btn" onclick="addToCart(this)">장바구니 담기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 패널 — 꽃게 -->
+    <div class="season__panel" data-season="crab">
+      <div class="season__desc-area">
+        <div class="season__eyebrow">April Season</div>
+        <div class="season__title">4월 꽃게<br />알이 꽉 찬 제철</div>
+        <p class="season__body">봄 꽃게는 알과 내장이 가득 차 최고의 맛을 자랑합니다. 간장게장, 꽃게찜, 꽃게탕으로 즐겨보세요.</p>
+        <div class="season__tags">
+          <span class="season__tag">알 꽉참</span><span class="season__tag">봄 암꽃게</span><span class="season__tag">통영 직송</span>
+        </div>
+        <a href="#featured" class="btn btn--primary">꽃게 전체 보기</a>
+      </div>
+      <div class="season__products">
+        <div class="product-card">
+          <div class="product-card__img">🦀</div>
+          <div class="product-card__body">
+            <span class="product-card__origin">통영산</span>
+            <h3>통영 활 꽃게 암게 (1kg)</h3>
+            <div class="product-card__rating"><span class="product-card__stars">★★★★☆</span><span class="product-card__review-count">(87)</span></div>
+            <div class="product-card__price"><s>38,000원</s><strong>29,800원</strong><span class="discount">21%↓</span></div>
+            <div class="product-card__shipping product-card__shipping--today">⚡ 당일배송</div>
+            <button class="product-card__btn" onclick="addToCart(this)">장바구니 담기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 패널 — 미역 -->
+    <div class="season__panel" data-season="seaweed">
+      <div class="season__desc-area">
+        <div class="season__eyebrow">April Season</div>
+        <div class="season__title">4월 미역<br />올해 첫 수확</div>
+        <p class="season__body">4월은 미역 수확의 최적기입니다. 완도 청정 바다에서 올라온 생미역은 특유의 향과 미끌한 식감이 일품입니다.</p>
+        <div class="season__tags">
+          <span class="season__tag">첫 수확</span><span class="season__tag">요오드 풍부</span><span class="season__tag">완도 청정</span>
+        </div>
+        <a href="#featured" class="btn btn--primary">미역 전체 보기</a>
+      </div>
+      <div class="season__products">
+        <div class="product-card">
+          <div class="product-card__badge product-card__badge--season">제철</div>
+          <div class="product-card__img">🌿</div>
+          <div class="product-card__body">
+            <span class="product-card__origin">완도산</span>
+            <h3>완도 생미역 (1kg)</h3>
+            <div class="product-card__rating"><span class="product-card__stars">★★★★★</span><span class="product-card__review-count">(267)</span></div>
+            <div class="product-card__price"><strong>8,900원</strong></div>
+            <div class="product-card__shipping">🚚 무료배송</div>
+            <button class="product-card__btn" onclick="addToCart(this)">장바구니 담기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     ORIGIN — 산지 직배송 스토리
+     ============================================================ -->
+<section class="section origin" id="origin">
+  <div class="container origin__inner">
+    <div class="origin__text">
+      <p class="origin__eyebrow">🗺️ 산지 직배송</p>
+      <h2>어민에서 식탁까지<br /><span class="highlight">중간 유통 없이</span></h2>
+      <p class="origin__desc">해양마루는 전국 4대 수산 산지 — 제주·통영·여수·완도의 HACCP 인증 어가와 직접 계약합니다. 중간 도매상 없이 어민에서 소비자에게 바로 연결되어 신선도와 가격 모두 잡았습니다.</p>
+      <ul class="origin__list">
+        <li><span class="origin__dot"></span><strong>제주</strong> — 광어, 방어, 한치</li>
+        <li><span class="origin__dot"></span><strong>통영</strong> — 굴, 꽃게, 멍게, 대하</li>
+        <li><span class="origin__dot"></span><strong>여수</strong> — 낙지, 갯장어, 오징어</li>
+        <li><span class="origin__dot"></span><strong>완도</strong> — 전복, 다시마, 생미역</li>
+      </ul>
+      <a href="#" class="btn btn--primary">파트너 어가 보기</a>
+    </div>
+    <div class="origin__map">
+      <div class="map-bg">🇰🇷</div>
+      <div class="map-card map-card--jeju"><span>🏝️</span><strong>제주</strong></div>
+      <div class="map-card map-card--tongyeong"><span>⚓</span><strong>통영</strong></div>
+      <div class="map-card map-card--yeosu"><span>🐚</span><strong>여수</strong></div>
+      <div class="map-card map-card--wando"><span>🌊</span><strong>완도</strong></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     REVIEWS
+     ============================================================ -->
+<section class="section reviews" id="review">
+  <div class="container">
+    <h2 class="section__title">고객 후기</h2>
+    <p class="section__sub">12,000명의 고객이 직접 작성한 솔직한 후기</p>
+    <div class="reviews__grid">
+
+      <div class="review-card">
+        <div class="review-card__stars">★★★★★</div>
+        <span class="review-card__product">제주 자연산 광어</span>
+        <p>"광어회를 집에서 이렇게 신선하게 먹을 수 있다니 놀라웠어요. 배송도 빠르고 포장 상태가 완벽했습니다. 다음에도 꼭 재주문할게요!"</p>
+        <div class="review-card__author">
+          <div class="review-card__avatar">김</div>
+          <div><strong>김**님</strong><span>2026.04.12</span></div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-card__stars">★★★★★</div>
+        <span class="review-card__product">완도 활 전복</span>
+        <p>"전복이 정말 크고 싱싱해요! 죽 끓여 먹었는데 아이들이 너무 좋아했습니다. 산지 직배송이라 그런지 퀄리티가 남달라요."</p>
+        <div class="review-card__author">
+          <div class="review-card__avatar" style="background:linear-gradient(135deg,#ff6b35,#e55a2b)">이</div>
+          <div><strong>이**님</strong><span>2026.04.10</span></div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-card__stars">★★★★☆</div>
+        <span class="review-card__product">통영 활 꽃게</span>
+        <p>"꽃게가 살아서 도착했어요! 꽃게찜 해먹었는데 살이 꽉 차 있고 달달했습니다. 포장도 꼼꼼하고 드라이아이스도 충분히 들어있었어요."</p>
+        <div class="review-card__author">
+          <div class="review-card__avatar" style="background:linear-gradient(135deg,#27ae60,#1a8a47)">박</div>
+          <div><strong>박**님</strong><span>2026.04.08</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     NEWSLETTER
+     ============================================================ -->
+<section class="newsletter">
+  <div class="container newsletter__inner">
+    <div class="newsletter__left">
+      <div class="newsletter__icon">🐟</div>
+      <h2>제철 수산물 알림 받기</h2>
+      <p>매주 제철 수산물과 특가 정보를 이메일로 보내드립니다</p>
+      <div class="newsletter__perks">
+        <span class="newsletter__perk">첫 구독 10% 할인쿠폰</span>
+        <span class="newsletter__perk">매주 제철 정보</span>
+        <span class="newsletter__perk">특가 선공개</span>
+      </div>
+    </div>
+    <form class="newsletter__form" onsubmit="handleNewsletter(event)">
+      <input type="email" placeholder="이메일 주소를 입력해 주세요" required />
+      <button type="submit" class="btn btn--primary">구독하기</button>
+    </form>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <a href="#" class="logo"><span class="logo__icon">🌊</span><span class="logo__text">해양마루</span></a>
+      <p>신선한 바다의 맛을 식탁까지.<br />어민과 소비자를 잇는 수산물 직거래 플랫폼</p>
+      <div class="footer__social">
+        <a href="#" aria-label="인스타그램">📷</a>
+        <a href="#" aria-label="유튜브">▶️</a>
+        <a href="#" aria-label="카카오톡">💬</a>
+      </div>
+    </div>
+    <div class="footer__links">
+      <div>
+        <h4>쇼핑</h4>
+        <a href="#">신상품</a><a href="#">베스트</a><a href="#">특가 세일</a><a href="#">산지 직송</a>
+      </div>
+      <div>
+        <h4>고객 지원</h4>
+        <a href="#">공지사항</a><a href="#">FAQ</a><a href="#">1:1 문의</a><a href="#">교환·반품</a>
+      </div>
+      <div>
+        <h4>회사 소개</h4>
+        <a href="#">해양마루 소개</a><a href="#">파트너 어가</a><a href="#">채용정보</a><a href="#">개인정보처리방침</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <div class="container">
+      <p>© 2026 해양마루. All rights reserved. | 사업자등록번호: 123-45-67890 | 통신판매업신고: 제2026-서울-0001호</p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ============================================================
+     우측 고정 QUICK MENU  [신규]
+     ============================================================ -->
+<div class="quick-menu" id="quickMenu" aria-label="빠른 메뉴">
+  <button class="quick-menu__btn" onclick="window.open('tel:1234-5678')" aria-label="전화 문의">
+    📞
+    <span class="quick-menu__label">전화 문의</span>
+  </button>
+  <button class="quick-menu__btn quick-menu__btn--kakao" onclick="alert('카카오톡 채널로 이동합니다')" aria-label="카카오톡 상담">
+    💬
+    <span class="quick-menu__label">카카오 상담</span>
+  </button>
+  <button class="quick-menu__btn quick-menu__btn--top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="맨 위로">
+    ▲
+    <span class="quick-menu__label">맨 위로</span>
+  </button>
+</div>
+
+
+<script src="main-v2.js"></script>
+</body>
+</html>

@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>fishsale.co.kr — 디자인 가이드</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --bg-card: #1a1d27;
+      --bg-card2: #222536;
+      --border: #2e3248;
+      --text: #e4e8f0;
+      --text-muted: #7b82a0;
+      --accent: #4f8ef7;
+      --accent2: #7c5df5;
+      --green: #3ecf8e;
+      --orange: #ff8c42;
+      --red: #ff4d4d;
+      --yellow: #ffd166;
+      --radius: 12px;
+      --radius-sm: 6px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      background: linear-gradient(90deg, #1e2540, #2a3160);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .topbar h1 { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
+    .topbar h1 span { color: var(--accent); }
+    .topbar .meta { font-size: 12px; color: var(--text-muted); }
+
+    /* ── LAYOUT ── */
+    .layout { display: flex; }
+
+    .sidebar {
+      width: 220px;
+      flex-shrink: 0;
+      background: var(--bg-card);
+      border-right: 1px solid var(--border);
+      height: calc(100vh - 61px);
+      position: sticky;
+      top: 61px;
+      overflow-y: auto;
+      padding: 24px 0;
+    }
+
+    .sidebar-section { padding: 0 16px; margin-bottom: 24px; }
+    .sidebar-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 0 8px;
+      margin-bottom: 6px;
+    }
+    .sidebar a {
+      display: block;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .sidebar a:hover { background: var(--bg-card2); color: var(--text); }
+    .sidebar a.active { background: rgba(79,142,247,0.12); color: var(--accent); font-weight: 600; }
+
+    .main {
+      flex: 1;
+      padding: 40px;
+      overflow-x: hidden;
+    }
+
+    /* ── SECTION ── */
+    .guide-section {
+      margin-bottom: 64px;
+      scroll-margin-top: 80px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-num {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+    }
+
+    .section-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* ── GRID ── */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+    /* ── COLOR SWATCHES ── */
+    .swatch-group { display: flex; flex-direction: column; gap: 8px; }
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      background: var(--bg-card2);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+    .swatch-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .swatch-name { font-size: 13px; font-weight: 600; flex: 1; }
+    .swatch-hex {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: 'Consolas', monospace;
+      background: rgba(255,255,255,0.05);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .swatch-role { font-size: 11px; color: var(--text-muted); }
+
+    /* ── TYPOGRAPHY SAMPLES ── */
+    .type-sample {
+      background: var(--bg-card2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .type-sample .preview { flex: 1; }
+    .type-meta {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .type-meta span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: monospace;
+    }
+
+    /* ── SPACING SCALE ── */
+    .spacing-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 8px 14px;
+      background: var(--bg-card2);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .spacing-bar {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      height: 6px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .spacing-label { font-family: monospace; font-size: 12px; color: var(--text-muted); width: 80px; }
+    .spacing-px { font-size: 13px; font-weight: 600; width: 48px; }
+    .spacing-use { font-size: 12px; color: var(--text-muted); }
+
+    /* ── COMPONENT DEMO ── */
+    .demo-area {
+      background: #fff;
+      border-radius: var(--radius-sm);
+      padding: 24px;
+      margin-top: 12px;
+    }
+
+    /* ── PRODUCT CARD DEMO ── */
+    .pc-demo {
+      display: inline-block;
+      width: 180px;
+      border: 1px solid #e0e0e0;
+      border-radius: 4px;
+      overflow: hidden;
+      font-family: '돋움', Dotum, Arial, sans-serif;
+      background: #fff;
+      font-size: 12px;
+      color: #333;
+    }
+    .pc-demo__img {
+      width: 100%;
+      height: 140px;
+      background: #f5f5f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+    }
+    .pc-demo__body { padding: 10px; }
+    .pc-demo__name { font-size: 12px; margin-bottom: 6px; line-height: 1.4; }
+    .pc-demo__price-orig { font-size: 11px; color: #999; text-decoration: line-through; }
+    .pc-demo__price-sale { font-size: 16px; font-weight: bold; color: #E60000; }
+    .pc-demo__badge { display: inline-block; font-size: 10px; color: #fff; background: #FF6600; padding: 2px 6px; border-radius: 2px; margin-bottom: 4px; }
+    .pc-demo__ship { font-size: 11px; color: #0066CC; }
+    .pc-demo__btn {
+      display: block;
+      width: 100%;
+      margin-top: 8px;
+      background: #FF6600;
+      color: #fff;
+      border: none;
+      padding: 7px;
+      font-size: 11px;
+      cursor: pointer;
+      font-family: '돋움', sans-serif;
+    }
+
+    /* ── NAV DEMO ── */
+    .nav-demo {
+      background: #fff;
+      border-bottom: 2px solid #0066CC;
+      display: flex;
+      gap: 0;
+      font-family: '돋움', Dotum, Arial, sans-serif;
+      font-size: 13px;
+    }
+    .nav-demo a {
+      padding: 10px 18px;
+      color: #333;
+      text-decoration: none;
+      border-right: 1px solid #e0e0e0;
+    }
+    .nav-demo a.active { background: #0066CC; color: #fff; }
+    .nav-demo a:hover { background: #f5f5f5; }
+
+    /* ── BUTTON DEMO ── */
+    .btn-demo { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .d-btn {
+      padding: 8px 18px;
+      border: none;
+      cursor: pointer;
+      font-size: 13px;
+      font-family: '돋움', sans-serif;
+      border-radius: 2px;
+    }
+    .d-btn--primary { background: #FF6600; color: #fff; }
+    .d-btn--buy     { background: #E60000; color: #fff; }
+    .d-btn--cart    { background: #333; color: #fff; }
+    .d-btn--line    { background: #fff; color: #333; border: 1px solid #ccc; }
+    .d-btn--more    { background: #fff; color: #0066CC; border: 1px solid #0066CC; }
+
+    /* ── PATTERN BLOCK ── */
+    .pattern-block {
+      background: var(--bg-card2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+      margin-bottom: 12px;
+    }
+    .pattern-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .pattern-body { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+    .pattern-body code {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-family: monospace;
+      font-size: 12px;
+      color: var(--orange);
+    }
+
+    /* ── CODE BLOCK ── */
+    pre {
+      background: rgba(0,0,0,0.3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      overflow-x: auto;
+      font-size: 12px;
+      font-family: 'Consolas', 'Monaco', monospace;
+      line-height: 1.8;
+      color: #a8c4e0;
+    }
+
+    .token-key     { color: #7cc4fa; }
+    .token-val     { color: #a8d8a8; }
+    .token-comment { color: #5a6470; }
+    .token-class   { color: var(--orange); }
+    .token-str     { color: #f0b87a; }
+
+    /* ── SECTION FLOW ── */
+    .flow {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .flow-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 18px;
+      background: var(--bg-card2);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      position: relative;
+    }
+    .flow-item:first-child { border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+    .flow-item:last-child  { border-bottom: 1px solid var(--border); border-radius: 0 0 var(--radius-sm) var(--radius-sm); }
+
+    .flow-num {
+      width: 24px;
+      height: 24px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .flow-title { font-size: 14px; font-weight: 600; flex: 1; }
+    .flow-role  { font-size: 12px; color: var(--text-muted); }
+    .flow-tag {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 100px;
+      font-weight: 700;
+    }
+    .flow-tag--promo  { background: rgba(255,140,66,0.15); color: var(--orange); }
+    .flow-tag--nav    { background: rgba(79,142,247,0.15); color: var(--accent); }
+    .flow-tag--hero   { background: rgba(124,93,245,0.15); color: var(--accent2); }
+    .flow-tag--grid   { background: rgba(62,207,142,0.15); color: var(--green); }
+    .flow-tag--info   { background: rgba(123,130,160,0.15); color: var(--text-muted); }
+
+    /* ── COMPONENT TABLE ── */
+    .comp-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .comp-table th {
+      text-align: left;
+      padding: 10px 14px;
+      background: var(--bg-card2);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+    .comp-table td {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .comp-table tr:nth-child(even) td { background: rgba(255,255,255,0.01); }
+    .comp-table code {
+      font-size: 11px;
+      font-family: monospace;
+      color: var(--orange);
+      background: rgba(255,255,255,0.05);
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 100px;
+      font-weight: 700;
+      margin: 1px;
+    }
+    .tag--blue   { background: rgba(79,142,247,0.15); color: var(--accent); }
+    .tag--purple { background: rgba(124,93,245,0.15); color: var(--accent2); }
+    .tag--green  { background: rgba(62,207,142,0.15); color: var(--green); }
+    .tag--orange { background: rgba(255,140,66,0.15); color: var(--orange); }
+
+    /* ── RECOMMENDATION ── */
+    .rec-block {
+      background: linear-gradient(135deg, rgba(79,142,247,0.08), rgba(124,93,245,0.08));
+      border: 1px solid rgba(79,142,247,0.25);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-top: 16px;
+    }
+    .rec-block h4 { font-size: 15px; font-weight: 700; color: var(--accent); margin-bottom: 12px; }
+    .rec-block ul { list-style: none; }
+    .rec-block li {
+      font-size: 13px;
+      color: var(--text-muted);
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      display: flex;
+      gap: 10px;
+    }
+    .rec-block li::before { content: '→'; color: var(--accent); flex-shrink: 0; }
+    .rec-block li:last-child { border-bottom: none; }
+
+    @media (max-width: 900px) {
+      .sidebar { display: none; }
+      .main { padding: 24px; }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <h1>🐟 <span>fishsale.co.kr</span> — 디자인 가이드</h1>
+  <span class="meta">분석일: 2026-04-14 · Claude Code 자동 생성</span>
+</div>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">분석 항목</div>
+      <a href="#colors" class="active">01 · 색상 시스템</a>
+      <a href="#typography">02 · 타이포그래피</a>
+      <a href="#spacing">03 · 간격 & 크기</a>
+      <a href="#layout">04 · 레이아웃</a>
+      <a href="#sections">05 · 섹션 구성</a>
+      <a href="#components">06 · 컴포넌트</a>
+      <a href="#patterns">07 · 디자인 패턴</a>
+      <a href="#css">08 · CSS 클래스 체계</a>
+      <a href="#recommendations">09 · 개선 제안</a>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- ══ 01 COLOR ══ -->
+    <section class="guide-section" id="colors">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <h2 class="section-title">색상 시스템</h2>
+        <span class="section-desc">Brand · UI · Semantic Colors</span>
+      </div>
+
+      <div class="grid-3">
+        <!-- Primary -->
+        <div class="card">
+          <div class="card-title">Primary / Brand</div>
+          <div class="swatch-group">
+            <div class="swatch">
+              <div class="swatch-dot" style="background:#FF6600"></div>
+              <span class="swatch-name">Orange</span>
+              <span class="swatch-role">CTA / 강조</span>
+              <span class="swatch-hex">#FF6600</span>
+            </div>
+            <div class="swatch">
+              <div class="swatch-dot" style="background:#0066CC"></div>
+              <span class="swatch-name">Blue</span>
+              <span class="swatch-role">링크 / 네비</span>
+              <span class="swatch-hex">#0066CC</span>
+            </div>
+            <div class="swatch">
+              <div class="swatch-dot" style="background:#E60000"></div>
+              <span class="swatch-name">Red</span>
+              <span class="swatch-role">할인가 / 경고</span>
+              <span class="swatch-hex">#E60000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Neutral -->
+        <div class="card">
+          <div class="card-title">Neutral / Text</div>
+          <div class="swatch-group">
+            <div class="swatch">
+              <div class="swatch-dot" style="background:#333333"></div>
+              <span class="swatch-name">Dark</span>
+              <span class="swatch-role">기본 텍스트</span>
+              <span class="swatch-hex">#333333</span>
+            </div>
+            <div class="swatch">
+              <div class="swatch-dot" style="background:#666666"></div>
+              <span class="swatch-name">Mid Gray</span>
+              <span class="swatch-role">보조 텍스트</span>
+              <span class="swatch-hex">#666666</span>
+            </div>
+            <div class="swatch">
+              <div class="swatch-dot" style="background:#999999; border:1px solid #ddd"></div>
+              <span class="swatch-name">Light Gray</span>
+              <span class="swatch-role">비활성 / 취소선</span>
+              <span class="swatch-hex">#999999</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Background -->
+        <div class="card">
+          <div class="card-title">Background / Surface</div>
+          <div class="swatch-group">
+            <div class="swatch">
+              <div class="swatch-dot" style="background:#FFFFFF; border:1px solid #ddd"></div>
+              <span class="swatch-name">White</span>
+              <span class="swatch-role">주 배경</span>
+              <span class="swatch-hex">#FFFFFF</span>
+            </div>
+            <div class="swatch">
+              <div class="swatch-dot" style="background:#F5F5F5; border:1px solid #ddd"></div>
+              <span class="swatch-name">Off-White</span>
+              <span class="swatch-role">섹션 배경</span>
+              <span class="swatch-hex">#F5F5F5</span>
+            </div>
+            <div class="swatch">
+              <div class="swatch-dot" style="background:#F0F0F0; border:1px solid #ddd"></div>
+              <span class="swatch-name">Light</span>
+              <span class="swatch-role">비활성 버튼</span>
+              <span class="swatch-hex">#F0F0F0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rec-block">
+        <h4>해양마루 적용 포인트</h4>
+        <ul>
+          <li>현재 사이트는 주황(#FF6600) + 파랑(#0066CC) 조합 → 해양마루는 <strong>딥 네이비 + 오션 블루</strong> 계열로 차별화</li>
+          <li>할인가 빨강(#E60000)은 유지하되, 브랜드 포인트 컬러는 <strong>ocean-mid #1e6fa0</strong>으로 통일</li>
+          <li>배경 #F5F5F5 → 해양마루는 <strong>#F7FBFF</strong>(블루 틴트) 사용으로 브랜드 느낌 강화</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ══ 02 TYPOGRAPHY ══ -->
+    <section class="guide-section" id="typography">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <h2 class="section-title">타이포그래피</h2>
+        <span class="section-desc">Font · Size · Weight · Line-height</span>
+      </div>
+
+      <div class="card">
+        <div class="card-title">폰트 패밀리</div>
+        <pre><span class="token-comment">/* fishsale.co.kr 사용 폰트 */</span>
+<span class="token-key">font-family</span>: <span class="token-str">'돋움', 'Dotum', 'Arial', sans-serif</span>;
+
+<span class="token-comment">/* 특징: 픽셀 기반 비트맵 한글 폰트 사용 (구형 스타일) */</span>
+<span class="token-comment">/* 웹폰트 미사용 → 브라우저 기본 폰트 의존 */</span></pre>
+      </div>
+
+      <div class="card">
+        <div class="card-title">타입 스케일</div>
+        <div class="type-sample" style="background:#fff; border-color:#e0e0e0;">
+          <div class="preview" style="font-family:'돋움',sans-serif; font-size:28px; font-weight:bold; color:#333;">섹션 제목 H1</div>
+          <div class="type-meta" style="color:#666">
+            <span>size: 24–28px</span>
+            <span>weight: bold 700</span>
+            <span>color: #333333</span>
+          </div>
+        </div>
+        <div class="type-sample" style="background:#fff; border-color:#e0e0e0;">
+          <div class="preview" style="font-family:'돋움',sans-serif; font-size:20px; font-weight:bold; color:#333;">베스트 추천 상품 H2</div>
+          <div class="type-meta" style="color:#666">
+            <span>size: 18–20px</span>
+            <span>weight: bold 700</span>
+            <span>color: #333333</span>
+          </div>
+        </div>
+        <div class="type-sample" style="background:#fff; border-color:#e0e0e0;">
+          <div class="preview" style="font-family:'돋움',sans-serif; font-size:14px; color:#333;">신선한 제주 자연산 광어 1kg (본문 텍스트)</div>
+          <div class="type-meta" style="color:#666">
+            <span>size: 12–14px</span>
+            <span>weight: normal 400</span>
+            <span>color: #333333</span>
+          </div>
+        </div>
+        <div class="type-sample" style="background:#fff; border-color:#e0e0e0;">
+          <div class="preview" style="font-family:'돋움',sans-serif; font-size:18px; font-weight:bold; color:#E60000;">54,000원</div>
+          <div class="type-meta" style="color:#666">
+            <span>size: 16–18px</span>
+            <span>weight: bold 700</span>
+            <span>color: #E60000</span>
+          </div>
+        </div>
+        <div class="type-sample" style="background:#fff; border-color:#e0e0e0;">
+          <div class="preview" style="font-family:'돋움',sans-serif; font-size:11px; color:#999; text-decoration:line-through;">68,000원</div>
+          <div class="type-meta" style="color:#666">
+            <span>size: 10–12px</span>
+            <span>weight: normal</span>
+            <span>color: #999 + line-through</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rec-block">
+        <h4>해양마루 개선 방향</h4>
+        <ul>
+          <li>돋움 폰트(픽셀 기반) → <strong>Noto Sans KR</strong> (웹폰트) 사용으로 선명도 및 가독성 향상</li>
+          <li>12px 소형 텍스트 → 최소 <strong>13–14px</strong> 유지로 가독성 개선</li>
+          <li>letter-spacing: -0.5px ~ -1px 적용으로 <strong>현대적 타이포그래피</strong> 구현</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ══ 03 SPACING ══ -->
+    <section class="guide-section" id="spacing">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <h2 class="section-title">간격 & 크기</h2>
+        <span class="section-desc">Spacing · Border-radius · Shadow</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">간격 스케일 (Spacing)</div>
+          <div class="spacing-row"><span class="spacing-label">xs</span><div class="spacing-bar" style="width:4px"></div><span class="spacing-px">4px</span><span class="spacing-use">아이콘–라벨 사이</span></div>
+          <div class="spacing-row"><span class="spacing-label">sm</span><div class="spacing-bar" style="width:8px"></div><span class="spacing-px">8px</span><span class="spacing-use">뱃지·태그 내부</span></div>
+          <div class="spacing-row"><span class="spacing-label">md</span><div class="spacing-bar" style="width:16px"></div><span class="spacing-px">12–16px</span><span class="spacing-use">카드 내부 패딩</span></div>
+          <div class="spacing-row"><span class="spacing-label">lg</span><div class="spacing-bar" style="width:24px"></div><span class="spacing-px">20–24px</span><span class="spacing-use">섹션 내 gap</span></div>
+          <div class="spacing-row"><span class="spacing-label">xl</span><div class="spacing-bar" style="width:40px"></div><span class="spacing-px">40–48px</span><span class="spacing-use">섹션 간격</span></div>
+          <div class="spacing-row"><span class="spacing-label">2xl</span><div class="spacing-bar" style="width:64px"></div><span class="spacing-px">60–80px</span><span class="spacing-use">상단 여백, Hero</span></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">보더 반경 & 그림자</div>
+          <pre><span class="token-comment">/* fishsale.co.kr — 거의 사용 안 함 */</span>
+<span class="token-key">border-radius</span>: <span class="token-val">2px</span>;   <span class="token-comment">/* 버튼 */</span>
+<span class="token-key">border-radius</span>: <span class="token-val">4px</span>;   <span class="token-comment">/* 카드, 배지 */</span>
+<span class="token-key">box-shadow</span>: <span class="token-val">none</span>;      <span class="token-comment">/* 거의 미사용 */</span>
+
+<span class="token-comment">/* 컨테이너 */</span>
+<span class="token-key">max-width</span>: <span class="token-val">960px ~ 1200px</span>;
+<span class="token-key">margin</span>: <span class="token-val">0 auto</span>;
+
+<span class="token-comment">/* 상품 카드 이미지 */</span>
+<span class="token-key">width</span>: <span class="token-val">180px × 180px</span>;
+<span class="token-key">height</span>: <span class="token-val">180px</span>;</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ 04 LAYOUT ══ -->
+    <section class="guide-section" id="layout">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <h2 class="section-title">레이아웃 구조</h2>
+        <span class="section-desc">Grid · Container · Responsive</span>
+      </div>
+
+      <div class="card">
+        <div class="card-title">전체 페이지 구조 (HTML 계층)</div>
+        <pre><span class="token-class">.wrapper</span>
+├── <span class="token-class">.header</span>          <span class="token-comment">/* sticky top, height: ~60px */</span>
+│   ├── <span class="token-class">.logo</span>
+│   ├── <span class="token-class">.nav-main</span>        <span class="token-comment">/* 전체카테고리 드롭다운 */</span>
+│   ├── <span class="token-class">.search-box</span>      <span class="token-comment">/* 검색 input + 버튼 */</span>
+│   └── <span class="token-class">.user-menu</span>       <span class="token-comment">/* 마이페이지, 장바구니 */</span>
+│
+├── <span class="token-class">.main-visual</span>      <span class="token-comment">/* Hero 슬라이더, 100% width */</span>
+│
+├── <span class="token-class">.content-wrap</span>     <span class="token-comment">/* max-width: 1200px, margin: auto */</span>
+│   ├── <span class="token-class">.section</span>          <span class="token-comment">/* 각 섹션 반복 */</span>
+│   │   ├── <span class="token-class">.section-title</span>
+│   │   ├── <span class="token-class">.product-grid</span>   <span class="token-comment">/* 4열 그리드 */</span>
+│   │   └── <span class="token-class">.btn-more</span>
+│   └── ...
+│
+└── <span class="token-class">.footer</span>
+    ├── <span class="token-class">.footer-top</span>      <span class="token-comment">/* 링크, CS 정보 */</span>
+    └── <span class="token-class">.footer-bottom</span>   <span class="token-comment">/* 사업자 정보 */</span></pre>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">그리드 시스템</div>
+          <pre><span class="token-comment">/* 상품 목록 기본 */</span>
+<span class="token-key">display</span>: <span class="token-val">inline-block / float</span>;  <span class="token-comment">/* 구형 방식 */</span>
+<span class="token-key">width</span>: <span class="token-val">25%</span>;  <span class="token-comment">/* 4열 */</span>
+<span class="token-key">width</span>: <span class="token-val">33.3%</span>; <span class="token-comment">/* 3열 */</span>
+
+<span class="token-comment">/* 상품 카드 너비 */</span>
+<span class="token-key">width</span>: <span class="token-val">180px ~ 220px</span>;
+
+<span class="token-comment">/* 컨테이너 */</span>
+<span class="token-key">max-width</span>: <span class="token-val">960px</span>;
+<span class="token-key">margin</span>: <span class="token-val">0 auto</span>;</pre>
+        </div>
+        <div class="card">
+          <div class="card-title">반응형 브레이크포인트</div>
+          <pre><span class="token-comment">/* 추정 브레이크포인트 */</span>
+<span class="token-key">Desktop</span>  : <span class="token-val">> 1200px</span>  → 4열
+<span class="token-key">Tablet</span>   : <span class="token-val">768–1200px</span> → 3열
+<span class="token-key">Mobile</span>   : <span class="token-val">< 768px</span>   → 1–2열
+
+<span class="token-comment">/* 헤더 */</span>
+<span class="token-key">모바일</span>: 햄버거 메뉴로 전환
+<span class="token-key">검색바</span>: 축소 또는 아이콘화</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ 05 SECTIONS ══ -->
+    <section class="guide-section" id="sections">
+      <div class="section-header">
+        <div class="section-num">05</div>
+        <h2 class="section-title">섹션 구성 및 순서</h2>
+        <span class="section-desc">Page Flow · Section Roles</span>
+      </div>
+
+      <div class="flow">
+        <div class="flow-item">
+          <div class="flow-num">1</div>
+          <span class="flow-title">신규회원 프로모션 바</span>
+          <span class="flow-role">상단 고정 알림 띠 — 가입 혜택 유도</span>
+          <span class="flow-tag flow-tag--promo">PROMO</span>
+        </div>
+        <div class="flow-item">
+          <div class="flow-num">2</div>
+          <span class="flow-title">Header</span>
+          <span class="flow-role">로고 / 전체카테고리 드롭다운 / 검색 / 마이페이지 / 장바구니</span>
+          <span class="flow-tag flow-tag--nav">NAV</span>
+        </div>
+        <div class="flow-item">
+          <div class="flow-num">3</div>
+          <span class="flow-title">메인 내비게이션</span>
+          <span class="flow-role">생선, 패류, 연체/갑각류 등 대분류 탭 메뉴</span>
+          <span class="flow-tag flow-tag--nav">NAV</span>
+        </div>
+        <div class="flow-item">
+          <div class="flow-num">4</div>
+          <span class="flow-title">Hero 롤링 배너</span>
+          <span class="flow-role">이미지 슬라이더, 이벤트/시즌 홍보</span>
+          <span class="flow-tag flow-tag--hero">HERO</span>
+        </div>
+        <div class="flow-item">
+          <div class="flow-num">5</div>
+          <span class="flow-title">당일특가 / 수요특가 미니배너</span>
+          <span class="flow-role">긴급 할인 상품 바로가기 (2~4개 가로 배치)</span>
+          <span class="flow-tag flow-tag--promo">PROMO</span>
+        </div>
+        <div class="flow-item">
+          <div class="flow-num">6</div>
+          <span class="flow-title">베스트 추천 상품</span>
+          <span class="flow-role">20개 상품 카드 그리드 (4열) + 더보기 버튼</span>
+          <span class="flow-tag flow-tag--grid">GRID</span>
+        </div>
+        <div class="flow-item">
+          <div class="flow-num">7</div>
+          <span class="flow-title">베스트 상품 후기</span>
+          <span class="flow-role">리뷰 캐러셀 슬라이더 (별점 + 텍스트 + 사진)</span>
+          <span class="flow-tag flow-tag--grid">CAROUSEL</span>
+        </div>
+        <div class="flow-item">
+          <div class="flow-num">8</div>
+          <span class="flow-title">카테고리 추천 상품</span>
+          <span class="flow-role">탭 필터 (생선/패류/연체류 등) + 상품 그리드</span>
+          <span class="flow-tag flow-tag--grid">TABS</span>
+        </div>
+        <div class="flow-item">
+          <div class="flow-num">9</div>
+          <span class="flow-title">이달의 수산물</span>
+          <span class="flow-role">월별 제철 상품 탭 (홍어, 가자미 등)</span>
+          <span class="flow-tag flow-tag--grid">TABS</span>
+        </div>
+        <div class="flow-item">
+          <div class="flow-num">10</div>
+          <span class="flow-title">간편식 / 대용량 섹션</span>
+          <span class="flow-role">서브 카테고리 상품 가로 스크롤</span>
+          <span class="flow-tag flow-tag--grid">GRID</span>
+        </div>
+        <div class="flow-item">
+          <div class="flow-num">11</div>
+          <span class="flow-title">이벤트 섹션</span>
+          <span class="flow-role">기획전, 특가 행사 배너 (이미지 링크)</span>
+          <span class="flow-tag flow-tag--promo">EVENT</span>
+        </div>
+        <div class="flow-item">
+          <div class="flow-num">12</div>
+          <span class="flow-title">Footer</span>
+          <span class="flow-role">고객센터 / 이용약관 / 사업자정보 / SNS</span>
+          <span class="flow-tag flow-tag--info">INFO</span>
+        </div>
+        <div class="flow-item">
+          <div class="flow-num">★</div>
+          <span class="flow-title">우측 고정 Quick Menu</span>
+          <span class="flow-role">전화 / 카카오톡 / 빠른 상담 버튼 (fixed 우측)</span>
+          <span class="flow-tag flow-tag--nav">FIXED</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ 06 COMPONENTS ══ -->
+    <section class="guide-section" id="components">
+      <div class="section-header">
+        <div class="section-num">06</div>
+        <h2 class="section-title">컴포넌트</h2>
+        <span class="section-desc">UI Components · Live Preview</span>
+      </div>
+
+      <!-- 상품카드 -->
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-title">상품 카드 (Product Card)</div>
+        <div class="demo-area" style="display:flex; gap:16px; flex-wrap:wrap;">
+          <div class="pc-demo">
+            <div class="pc-demo__img">🐟</div>
+            <div class="pc-demo__body">
+              <div class="pc-demo__badge">쿠폰할인가</div>
+              <div class="pc-demo__name">제주 자연산 광어 1kg (회용)</div>
+              <div class="pc-demo__price-orig">68,000원</div>
+              <div class="pc-demo__price-sale">54,000원</div>
+              <div class="pc-demo__ship">🚚 무료배송</div>
+              <button class="pc-demo__btn">장바구니 담기</button>
+            </div>
+          </div>
+          <div class="pc-demo">
+            <div class="pc-demo__img">🦞</div>
+            <div class="pc-demo__body">
+              <div class="pc-demo__name">완도 활 전복 (특대) 5마리</div>
+              <div class="pc-demo__price-sale">42,000원</div>
+              <div class="pc-demo__ship">🚚 무료배송</div>
+              <button class="pc-demo__btn">장바구니 담기</button>
+            </div>
+          </div>
+        </div>
+        <pre style="margin-top:12px"><span class="token-comment">/* 카드 구조 */</span>
+<span class="token-class">.item-card</span>
+  └── <span class="token-class">.item-image</span>    <span class="token-comment">/* 180×180px 상품 이미지 */</span>
+  └── <span class="token-class">.item-info</span>
+      ├── <span class="token-class">.badge</span>         <span class="token-comment">/* 쿠폰할인가 / 무료배송 등 */</span>
+      ├── <span class="token-class">.item-name</span>     <span class="token-comment">/* 상품명, 14px, #333 */</span>
+      ├── <span class="token-class">.price-origin</span>  <span class="token-comment">/* 원가, 취소선, #999 */</span>
+      ├── <span class="token-class">.price-sale</span>    <span class="token-comment">/* 할인가, bold, #E60000 */</span>
+      ├── <span class="token-class">.shipping</span>      <span class="token-comment">/* 배송 정보, #0066CC */</span>
+      └── <span class="token-class">.btn-cart</span>      <span class="token-comment">/* 장바구니 버튼, #FF6600 */</span></pre>
+      </div>
+
+      <!-- 버튼 -->
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-title">버튼 시스템</div>
+        <div class="demo-area">
+          <div class="btn-demo">
+            <button class="d-btn d-btn--primary">장바구니 담기</button>
+            <button class="d-btn d-btn--buy">바로 구매</button>
+            <button class="d-btn d-btn--cart">담기</button>
+            <button class="d-btn d-btn--line">찜하기</button>
+            <button class="d-btn d-btn--more">더보기 +</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 네비 -->
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-title">카테고리 내비게이션 탭</div>
+        <div class="demo-area" style="padding:0">
+          <nav class="nav-demo">
+            <a href="#" class="active">생선류</a>
+            <a href="#">패류</a>
+            <a href="#">연체/갑각류</a>
+            <a href="#">해조류</a>
+            <a href="#">건어물</a>
+            <a href="#">간편식</a>
+          </nav>
+        </div>
+      </div>
+
+      <!-- 컴포넌트 표 -->
+      <div class="card">
+        <div class="card-title">전체 컴포넌트 목록</div>
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th>컴포넌트</th>
+              <th>설명</th>
+              <th>주요 클래스</th>
+              <th>특성</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Hero 슬라이더</strong></td>
+              <td>메인 이미지 자동 롤링 배너</td>
+              <td><code>.mainVisual</code></td>
+              <td><span class="tag tag--purple">JS</span> <span class="tag tag--blue">Auto-play</span></td>
+            </tr>
+            <tr>
+              <td><strong>상품 카드</strong></td>
+              <td>이미지+이름+가격+CTA 구조</td>
+              <td><code>.item-card</code></td>
+              <td><span class="tag tag--green">Hover</span> <span class="tag tag--orange">Grid</span></td>
+            </tr>
+            <tr>
+              <td><strong>드롭다운 메뉴</strong></td>
+              <td>3단계 카테고리 계층 구조</td>
+              <td><code>.menu-depth1~3</code></td>
+              <td><span class="tag tag--purple">Hover</span></td>
+            </tr>
+            <tr>
+              <td><strong>탭 필터</strong></td>
+              <td>카테고리별 상품 전환</td>
+              <td><code>.tab-menu</code></td>
+              <td><span class="tag tag--blue">AJAX</span></td>
+            </tr>
+            <tr>
+              <td><strong>리뷰 캐러셀</strong></td>
+              <td>베스트 후기 가로 슬라이드</td>
+              <td><code>.review-slide</code></td>
+              <td><span class="tag tag--purple">JS</span></td>
+            </tr>
+            <tr>
+              <td><strong>팝업 레이어</strong></td>
+              <td>로그인 유도, 이벤트 팝업</td>
+              <td><code>.popup-layer</code></td>
+              <td><span class="tag tag--purple">JS</span> <span class="tag tag--orange">Overlay</span></td>
+            </tr>
+            <tr>
+              <td><strong>Quick Menu</strong></td>
+              <td>전화/카톡/상담 우측 고정</td>
+              <td><code>.quickmenu</code></td>
+              <td><span class="tag tag--blue">Fixed</span></td>
+            </tr>
+            <tr>
+              <td><strong>검색바</strong></td>
+              <td>키워드 입력 + 자동완성</td>
+              <td><code>.search-box</code></td>
+              <td><span class="tag tag--purple">JS</span></td>
+            </tr>
+            <tr>
+              <td><strong>별점 표시</strong></td>
+              <td>5점 별 + 리뷰 수 카운트</td>
+              <td><code>.star</code></td>
+              <td><span class="tag tag--orange">이미지 스프라이트</span></td>
+            </tr>
+            <tr>
+              <td><strong>배지/태그</strong></td>
+              <td>쿠폰할인가, 무료배송, BEST</td>
+              <td><code>.badge</code></td>
+              <td><span class="tag tag--green">인라인 블록</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ══ 07 PATTERNS ══ -->
+    <section class="guide-section" id="patterns">
+      <div class="section-header">
+        <div class="section-num">07</div>
+        <h2 class="section-title">반복 디자인 패턴</h2>
+        <span class="section-desc">Recurring UI Patterns</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="pattern-block">
+          <div class="pattern-name">패턴 1 · 섹션 구조</div>
+          <div class="pattern-body">
+            모든 상품 섹션이 동일한 구조를 따름<br><br>
+            <code>섹션 제목 (H2)</code><br>
+            → <code>상품 카드 그리드 (4열)</code><br>
+            → <code>더보기 버튼</code><br><br>
+            섹션 배경을 흰색 ↔ #F5F5F5 교차 사용
+          </div>
+        </div>
+
+        <div class="pattern-block">
+          <div class="pattern-name">패턴 2 · 가격 표시</div>
+          <div class="pattern-body">
+            할인 전 원가와 할인 후 가격을 항상 함께 표시<br><br>
+            <code>원가 (회색 취소선)</code><br>
+            → <code>할인가 (빨강, bold, 크게)</code><br>
+            → <code>배송 유형 (무료배송/조건부)</code><br>
+            → <code>쿠폰할인 배지 (선택)</code>
+          </div>
+        </div>
+
+        <div class="pattern-block">
+          <div class="pattern-name">패턴 3 · 탭 + 그리드</div>
+          <div class="pattern-body">
+            카테고리를 탭으로 전환하고 해당 상품 그리드 표시<br><br>
+            <code>탭 선택 (생선/패류 등)</code><br>
+            → <code>AJAX로 상품 목록 갱신</code><br>
+            → <code>카드 그리드 렌더링</code>
+          </div>
+        </div>
+
+        <div class="pattern-block">
+          <div class="pattern-name">패턴 4 · 배너 집중 노출</div>
+          <div class="pattern-body">
+            이벤트/특가 정보를 텍스트 대신 이미지 배너로 전달<br><br>
+            <code>Hero 슬라이더</code> (전체 너비)<br>
+            → <code>미니 프로모 배너</code> (2–4열 가로)<br>
+            → <code>이벤트 섹션 배너</code> (하단)<br><br>
+            배너 클릭 → 이벤트 상세 or 상품 리스트 페이지 이동
+          </div>
+        </div>
+
+        <div class="pattern-block">
+          <div class="pattern-name">패턴 5 · 신뢰 지표 반복</div>
+          <div class="pattern-body">
+            상품 카드마다 신뢰 요소를 배치해 구매 결정 유도<br><br>
+            <code>무료배송</code> 라벨<br>
+            <code>쿠폰할인가</code> 배지<br>
+            <code>별점 + 후기 수</code><br>
+            <code>당일/익일 배송</code> 문구
+          </div>
+        </div>
+
+        <div class="pattern-block">
+          <div class="pattern-name">패턴 6 · 우측 고정 CTA</div>
+          <div class="pattern-body">
+            스크롤 전 구간에서 연락/장바구니 접근 가능<br><br>
+            <code>position: fixed; right: 0</code><br>
+            → 전화 아이콘<br>
+            → 카카오톡 채널<br>
+            → 1:1 채팅 상담<br>
+            → 최근 본 상품 (선택)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ 08 CSS ══ -->
+    <section class="guide-section" id="css">
+      <div class="section-header">
+        <div class="section-num">08</div>
+        <h2 class="section-title">CSS 클래스 체계</h2>
+        <span class="section-desc">Naming Convention · Class Map</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">레이아웃 클래스</div>
+          <pre><span class="token-class">.wrapper</span>         <span class="token-comment">전체 페이지 래퍼</span>
+<span class="token-class">.header</span>          <span class="token-comment">상단 고정 헤더</span>
+<span class="token-class">.nav-main</span>        <span class="token-comment">주 내비게이션</span>
+<span class="token-class">.content-wrap</span>    <span class="token-comment">본문 컨테이너</span>
+<span class="token-class">.section</span>         <span class="token-comment">섹션 블록</span>
+<span class="token-class">.section-title</span>   <span class="token-comment">섹션 제목</span>
+<span class="token-class">.footer</span>          <span class="token-comment">하단 푸터</span>
+<span class="token-class">.footer-top</span>      <span class="token-comment">푸터 상단 (링크)</span>
+<span class="token-class">.footer-bottom</span>   <span class="token-comment">푸터 하단 (정보)</span></pre>
+        </div>
+
+        <div class="card">
+          <div class="card-title">상품 관련 클래스</div>
+          <pre><span class="token-class">.item-card</span>       <span class="token-comment">상품 카드 래퍼</span>
+<span class="token-class">.item-image</span>      <span class="token-comment">상품 이미지</span>
+<span class="token-class">.item-name</span>       <span class="token-comment">상품명</span>
+<span class="token-class">.item-price</span>      <span class="token-comment">가격 영역</span>
+<span class="token-class">.price-origin</span>    <span class="token-comment">원가 (취소선)</span>
+<span class="token-class">.price-sale</span>      <span class="token-comment">할인가 (빨강)</span>
+<span class="token-class">.icon-cart</span>       <span class="token-comment">장바구니 아이콘</span>
+<span class="token-class">.free-shipping</span>   <span class="token-comment">무료배송 표시</span>
+<span class="token-class">.coupon-sale</span>     <span class="token-comment">쿠폰할인 배지</span></pre>
+        </div>
+
+        <div class="card">
+          <div class="card-title">컴포넌트 클래스</div>
+          <pre><span class="token-class">.mainVisual</span>      <span class="token-comment">Hero 슬라이더</span>
+<span class="token-class">.banner</span>          <span class="token-comment">배너 공통</span>
+<span class="token-class">.tab-menu</span>        <span class="token-comment">탭 내비게이션</span>
+<span class="token-class">.tab-content</span>     <span class="token-comment">탭 콘텐츠</span>
+<span class="token-class">.menu-depth1~3</span>   <span class="token-comment">드롭다운 계층</span>
+<span class="token-class">.popup</span>           <span class="token-comment">팝업 공통</span>
+<span class="token-class">.popup-layer</span>     <span class="token-comment">팝업 레이어</span>
+<span class="token-class">.quickmenu</span>       <span class="token-comment">우측 고정 메뉴</span>
+<span class="token-class">.search-box</span>      <span class="token-comment">검색 컨테이너</span></pre>
+        </div>
+
+        <div class="card">
+          <div class="card-title">상태 & 유틸리티</div>
+          <pre><span class="token-class">.active</span>          <span class="token-comment">활성 상태</span>
+<span class="token-class">.disabled</span>        <span class="token-comment">비활성화</span>
+<span class="token-class">.hidden</span>          <span class="token-comment">숨김 처리</span>
+<span class="token-class">.text-center</span>     <span class="token-comment">가운데 정렬</span>
+<span class="token-class">.text-right</span>      <span class="token-comment">우측 정렬</span>
+<span class="token-class">.clearfix</span>        <span class="token-comment">float 해제</span>
+<span class="token-class">.btn-more</span>        <span class="token-comment">더보기 버튼</span>
+<span class="token-class">.row</span>             <span class="token-comment">행 (float 방식)</span>
+<span class="token-class">.col-N</span>           <span class="token-comment">열 너비 (N/12)</span></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ 09 RECOMMENDATIONS ══ -->
+    <section class="guide-section" id="recommendations">
+      <div class="section-header">
+        <div class="section-num">09</div>
+        <h2 class="section-title">해양마루 개선 제안</h2>
+        <span class="section-desc">fishsale 분석 기반 · 해양마루 적용 가이드</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title" style="color: var(--green);">유지해야 할 강점</div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div class="pattern-block">
+              <div class="pattern-name">✅ 섹션 → 더보기 패턴</div>
+              <div class="pattern-body">상품 그리드 + 더보기 버튼 구조는 이미 구현됨. 유지.</div>
+            </div>
+            <div class="pattern-block">
+              <div class="pattern-name">✅ 탭 필터링</div>
+              <div class="pattern-body">카테고리 탭으로 상품 전환하는 UX는 수산물 쇼핑몰 필수 패턴.</div>
+            </div>
+            <div class="pattern-block">
+              <div class="pattern-name">✅ 신뢰 지표 (Trust Bar)</div>
+              <div class="pattern-body">당일 배송, 환불 보장, 산지 직송 — 이미 구현. 더 눈에 띄게 배치.</div>
+            </div>
+            <div class="pattern-block">
+              <div class="pattern-name">✅ 가격 표시 방식</div>
+              <div class="pattern-body">원가 취소선 + 할인가 강조 패턴 동일하게 적용.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title" style="color: var(--orange);">차별화할 영역</div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div class="pattern-block">
+              <div class="pattern-name">🔵 브랜드 색상</div>
+              <div class="pattern-body">fishsale: 주황+파랑 → 해양마루: 딥네이비+오션블루로 프리미엄 느낌.</div>
+            </div>
+            <div class="pattern-block">
+              <div class="pattern-name">🔵 현대적 타이포그래피</div>
+              <div class="pattern-body">돋움 → Noto Sans KR + letter-spacing으로 고급감 향상.</div>
+            </div>
+            <div class="pattern-block">
+              <div class="pattern-name">🔵 카드 디자인 수준</div>
+              <div class="pattern-body">border-radius 16px, box-shadow, hover 애니메이션으로 현대적 카드.</div>
+            </div>
+            <div class="pattern-block">
+              <div class="pattern-name">🔵 산지 스토리텔링 섹션</div>
+              <div class="pattern-body">fishsale에 없는 차별점. 어민 직거래, 산지 지도 섹션 유지.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rec-block" style="margin-top:24px">
+        <h4>즉시 적용 가능한 fishsale 벤치마킹 항목</h4>
+        <ul>
+          <li>상품 카드에 <strong>배송 유형 뱃지</strong> (당일배송 / 새벽배송 등) 추가 → 구매 결정 가속</li>
+          <li>헤더에 <strong>전체 카테고리 드롭다운</strong> 추가 → 생선/패류/연체류 등 접근성 향상</li>
+          <li><strong>당일특가 / 이번주 특가</strong> 미니배너 섹션 추가 → 재방문 유도</li>
+          <li><strong>우측 고정 Quick Menu</strong> (카카오톡 채널, 전화) → CS 접근성 향상</li>
+          <li><strong>이달의 수산물 탭 섹션</strong> → 제철 식재료 정보로 신뢰감 + SEO 강화</li>
+          <li>상품 카드에 <strong>후기 수 + 별점</strong> 노출 → 소셜 프루프 강화</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  // Sidebar active link on scroll
+  const sections = document.querySelectorAll('.guide-section');
+  const links    = document.querySelectorAll('.sidebar a');
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const a = document.querySelector(`.sidebar a[href="#${e.target.id}"]`);
+        if (a) a.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -60% 0px' });
+
+  sections.forEach(s => io.observe(s));
+</script>
+</body>
+</html>

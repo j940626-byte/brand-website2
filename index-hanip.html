@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>한입(HANIP) — 오늘도 한입 챙겼어?</title>
+  <meta name="description" content="반려동물 기능성 클린 간식. 성분 다섯 개. 전부 발음 가능. 간식처럼 먹이면서 건강을 챙기는 방법.">
+  <link rel="stylesheet" href="style-hanip.css">
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header class="header" id="header">
+  <div class="container">
+    <div class="header__inner">
+      <a href="#" class="header__logo">hanip<span class="header__logo-dot"></span></a>
+
+      <nav class="header__nav" id="mainNav">
+        <a href="#lineup">제품</a>
+        <a href="#mvp">조인트케어</a>
+        <a href="#subscription">구독</a>
+        <a href="#story">브랜드</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header__spacer"></div>
+
+      <div class="header__actions">
+        <button class="header__cart-btn" id="cartBtn" aria-label="장바구니">
+          🛒
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <a href="#subscription" class="header__sub-btn">정기구독</a>
+        <button class="header__menu-btn" id="menuToggle" aria-label="메뉴" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ── HERO ── -->
+<section class="hero" id="hero">
+  <div class="container">
+    <div class="hero__inner">
+
+      <div class="hero__text">
+        <p class="hero__eyebrow">반려동물 기능성 클린 간식</p>
+        <h1 class="hero__title">
+          오늘도<br>
+          <em>한입</em><br>
+          챙겼어?
+        </h1>
+        <p class="hero__desc">
+          간식처럼 먹이면서 관절을 챙기는 방법.<br>
+          성분 다섯 개. 전부 발음 가능.
+        </p>
+        <div class="hero__cta">
+          <a href="#mvp" class="btn btn--primary">한입 시작하기 →</a>
+          <a href="#ingredients" class="btn btn--outline">성분 확인하기</a>
+        </div>
+        <div class="hero__stats">
+          <div class="hero__stat-item">
+            <span class="hero__stat-num">5가지</span>
+            <span class="hero__stat-label">성분, 그게 다</span>
+          </div>
+          <div class="hero__stat-item">
+            <span class="hero__stat-num">₩497</span>
+            <span class="hero__stat-label">하루 비용</span>
+          </div>
+          <div class="hero__stat-item">
+            <span class="hero__stat-num">4.8★</span>
+            <span class="hero__stat-label">집사 평점</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__visual">
+        <div class="hero__package">
+          <div class="hero__pkg-emoji">🦴</div>
+          <div class="hero__pkg-name">한입 조인트</div>
+          <div class="hero__pkg-sub">Joint Care Soft Chew</div>
+          <div class="hero__pkg-ing">
+            <span>닭가슴살 · 글루코사민 · 콘드로이틴</span>
+            <span>비타민E · 식이섬유</span>
+          </div>
+          <div class="hero__pkg-price">14,900원</div>
+          <div class="hero__float hero__float--1">✓ 성분 5개</div>
+          <div class="hero__float hero__float--2">🐾 소형견 특화</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── HOOK BAR ── -->
+<div class="hook-bar">
+  <div class="container">
+    <p class="hook-bar__text">
+      <em>간식인데 기능성.</em>&ensp;
+      <em>기능성인데 맛있는.</em>&ensp;
+      <strong>성분은 다섯 개.</strong>
+    </p>
+  </div>
+</div>
+
+<!-- ── PRODUCT LINEUP ── -->
+<section class="lineup" id="lineup">
+  <div class="container">
+    <div class="lineup__head">
+      <div>
+        <span class="section-label">제품 라인업</span>
+        <h2 class="section-title">뭘 먹이냐고?<br>이거 한입이면 됨.</h2>
+      </div>
+      <div class="lineup__tabs" role="tablist">
+        <button class="lineup__tab active" data-species="dog" role="tab" aria-selected="true">🐶 강아지</button>
+        <button class="lineup__tab" data-species="cat" role="tab" aria-selected="false">🐱 고양이</button>
+      </div>
+    </div>
+
+    <!-- 강아지 패널 -->
+    <div class="lineup__panel active" data-panel="dog">
+      <div class="lineup__grid">
+
+        <div class="product-card">
+          <div class="product-card__top" style="background:#EEF3FB;">
+            🦴
+            <span class="product-card__badge badge badge--new">MVP</span>
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__line" style="color:#3B6CB5;">관절케어</div>
+            <div class="product-card__name">한입 조인트</div>
+            <div class="product-card__copy">산책 후 한입. 관절은 매일 쓰니까.</div>
+            <div class="product-card__ings">
+              <span class="product-card__ing">닭가슴살</span>
+              <span class="product-card__ing">글루코사민</span>
+              <span class="product-card__ing">콘드로이틴</span>
+              <span class="product-card__ing">비타민E</span>
+            </div>
+          </div>
+          <div class="product-card__footer">
+            <span class="product-card__price">14,900원</span>
+            <button class="product-card__buy" onclick="addToCart(this)">담기</button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card__top" style="background:#FDF9EC;">🐟</div>
+          <div class="product-card__body">
+            <div class="product-card__line" style="color:#C8A030;">피모케어</div>
+            <div class="product-card__name">한입 스킨코트</div>
+            <div class="product-card__copy">윤기는 안에서부터. 하루 한입.</div>
+            <div class="product-card__ings">
+              <span class="product-card__ing">연어</span>
+              <span class="product-card__ing">오메가3</span>
+              <span class="product-card__ing">비오틴</span>
+              <span class="product-card__ing">아연</span>
+            </div>
+          </div>
+          <div class="product-card__footer">
+            <span class="product-card__price">14,900원</span>
+            <button class="product-card__buy" onclick="addToCart(this)">담기</button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card__top" style="background:#EBF5FB;">🌿</div>
+          <div class="product-card__body">
+            <div class="product-card__line" style="color:#5A9CC5;">소화케어</div>
+            <div class="product-card__name">한입 거트</div>
+            <div class="product-card__copy">장이 편해야 하루가 편하니까.</div>
+            <div class="product-card__ings">
+              <span class="product-card__ing">닭가슴살</span>
+              <span class="product-card__ing">프로바이오틱스</span>
+              <span class="product-card__ing">식이섬유</span>
+              <span class="product-card__ing">호박</span>
+            </div>
+          </div>
+          <div class="product-card__footer">
+            <span class="product-card__price">14,900원</span>
+            <button class="product-card__buy" onclick="addToCart(this)">담기</button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card__top" style="background:#FEFBF0;">🌼</div>
+          <div class="product-card__body">
+            <div class="product-card__line" style="color:#B09040;">진정케어</div>
+            <div class="product-card__name">한입 카밍</div>
+            <div class="product-card__copy">좀 긴장 풀어. 한입 먹어.</div>
+            <div class="product-card__ings">
+              <span class="product-card__ing">칠면조</span>
+              <span class="product-card__ing">L-테아닌</span>
+              <span class="product-card__ing">카모마일</span>
+              <span class="product-card__ing">비타민B1</span>
+            </div>
+          </div>
+          <div class="product-card__footer">
+            <span class="product-card__price">14,900원</span>
+            <button class="product-card__buy" onclick="addToCart(this)">담기</button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card__top" style="background:#FBF8F2;">🌟</div>
+          <div class="product-card__body">
+            <div class="product-card__line" style="color:#A08050;">시니어케어</div>
+            <div class="product-card__name">한입 시니어</div>
+            <div class="product-card__copy">나이는 숫자일 뿐. 관리는 한입.</div>
+            <div class="product-card__ings">
+              <span class="product-card__ing">닭가슴살</span>
+              <span class="product-card__ing">글루코사민</span>
+              <span class="product-card__ing">오메가3</span>
+              <span class="product-card__ing">루테인</span>
+            </div>
+          </div>
+          <div class="product-card__footer">
+            <span class="product-card__price">14,900원</span>
+            <button class="product-card__buy" onclick="addToCart(this)">담기</button>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /dog panel -->
+
+    <!-- 고양이 패널 -->
+    <div class="lineup__panel" data-panel="cat">
+      <div class="lineup__grid">
+
+        <div class="product-card">
+          <div class="product-card__top" style="background:#EEF3FB;">🐟</div>
+          <div class="product-card__body">
+            <div class="product-card__line" style="color:#3B6CB5;">헤어볼케어</div>
+            <div class="product-card__name">한입 헤어볼</div>
+            <div class="product-card__copy">뱉지 말고 한입으로 해결.</div>
+            <div class="product-card__ings">
+              <span class="product-card__ing">참치</span>
+              <span class="product-card__ing">차전자피</span>
+              <span class="product-card__ing">올리브오일</span>
+              <span class="product-card__ing">타우린</span>
+            </div>
+          </div>
+          <div class="product-card__footer">
+            <span class="product-card__price">14,900원</span>
+            <button class="product-card__buy" onclick="addToCart(this)">담기</button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card__top" style="background:#EBF5FB;">💧</div>
+          <div class="product-card__body">
+            <div class="product-card__line" style="color:#5A9CC5;">비뇨기케어</div>
+            <div class="product-card__name">한입 유리너리</div>
+            <div class="product-card__copy">물 안 먹는 집사님 고양이용.</div>
+            <div class="product-card__ings">
+              <span class="product-card__ing">닭가슴살</span>
+              <span class="product-card__ing">크랜베리</span>
+              <span class="product-card__ing">메티오닌</span>
+              <span class="product-card__ing">타우린</span>
+            </div>
+          </div>
+          <div class="product-card__footer">
+            <span class="product-card__price">14,900원</span>
+            <button class="product-card__buy" onclick="addToCart(this)">담기</button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card__top" style="background:#FDF9EC;">✨</div>
+          <div class="product-card__body">
+            <div class="product-card__line" style="color:#C8A030;">피모케어</div>
+            <div class="product-card__name">한입 스킨코트 캣</div>
+            <div class="product-card__copy">털 날림 줄이는 건 안에서부터.</div>
+            <div class="product-card__ings">
+              <span class="product-card__ing">연어</span>
+              <span class="product-card__ing">오메가3</span>
+              <span class="product-card__ing">비오틴</span>
+              <span class="product-card__ing">아연</span>
+            </div>
+          </div>
+          <div class="product-card__footer">
+            <span class="product-card__price">14,900원</span>
+            <button class="product-card__buy" onclick="addToCart(this)">담기</button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card__top" style="background:#FEFBF0;">🌙</div>
+          <div class="product-card__body">
+            <div class="product-card__line" style="color:#B09040;">진정케어</div>
+            <div class="product-card__name">한입 카밍 캣</div>
+            <div class="product-card__copy">예민한 고양이도 한입이면.</div>
+            <div class="product-card__ings">
+              <span class="product-card__ing">닭가슴살</span>
+              <span class="product-card__ing">L-트립토판</span>
+              <span class="product-card__ing">카모마일</span>
+              <span class="product-card__ing">비타민B</span>
+            </div>
+          </div>
+          <div class="product-card__footer">
+            <span class="product-card__price">14,900원</span>
+            <button class="product-card__buy" onclick="addToCart(this)">담기</button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card__top" style="background:#FBF8F2;">👑</div>
+          <div class="product-card__body">
+            <div class="product-card__line" style="color:#A08050;">시니어케어</div>
+            <div class="product-card__name">한입 시니어 캣</div>
+            <div class="product-card__copy">묘생은 길게. 관리는 한입.</div>
+            <div class="product-card__ings">
+              <span class="product-card__ing">참치</span>
+              <span class="product-card__ing">타우린</span>
+              <span class="product-card__ing">글루코사민</span>
+              <span class="product-card__ing">루테인</span>
+            </div>
+          </div>
+          <div class="product-card__footer">
+            <span class="product-card__price">14,900원</span>
+            <button class="product-card__buy" onclick="addToCart(this)">담기</button>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /cat panel -->
+
+  </div>
+</section>
+
+<!-- ── MVP FOCUS ── -->
+<section class="mvp" id="mvp">
+  <div class="container">
+    <div class="mvp__inner">
+
+      <div class="mvp__visual fade-in">
+        <div class="mvp__visual-emoji">🦴</div>
+        <div class="mvp__visual-name">한입 조인트</div>
+        <div class="mvp__visual-sub">소형견 슬개골 관절 케어</div>
+        <div class="mvp__visual-qty">30개입 · 1개월분</div>
+      </div>
+
+      <div class="mvp__content">
+        <span class="section-label">시그니처 MVP</span>
+        <h2 class="section-title">"간식처럼 주면 되는<br>관절 케어 없을까?"</h2>
+        <p class="mvp__copy">성분 다섯 개. 관절 걱정 한입에.</p>
+
+        <div class="mvp__ings">
+          <div class="mvp__ings-title">전체 성분 — 이상 끝.</div>
+          <ul class="mvp__ing-list">
+            <li class="mvp__ing-item"><span class="mvp__ing-num">①</span><span>닭가슴살 (휴먼그레이드)</span></li>
+            <li class="mvp__ing-item"><span class="mvp__ing-num">②</span><span>글루코사민 500mg</span></li>
+            <li class="mvp__ing-item"><span class="mvp__ing-num">③</span><span>콘드로이틴</span></li>
+            <li class="mvp__ing-item"><span class="mvp__ing-num">④</span><span>비타민E</span></li>
+            <li class="mvp__ing-item"><span class="mvp__ing-num">⑤</span><span>식이섬유</span></li>
+          </ul>
+        </div>
+
+        <div class="mvp__price-block">
+          <div class="mvp__price-row">
+            <span class="mvp__price-label">단품 구매</span>
+            <span class="mvp__price-val">14,900원</span>
+          </div>
+          <p class="mvp__price-hint">30개입 · 하루 약 497원</p>
+          <div class="mvp__sub-row">
+            <span class="mvp__sub-label">
+              정기구독
+              <span class="mvp__sub-badge">첫 달 9,900원</span>
+            </span>
+            <span class="mvp__sub-price">12,900원/월</span>
+          </div>
+        </div>
+
+        <div class="mvp__cta">
+          <button class="btn btn--primary" onclick="addToCart(this)">장바구니 담기</button>
+          <a href="#subscription" class="btn btn--outline">구독으로 시작하기</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── INGREDIENTS ── -->
+<section class="ingredients" id="ingredients">
+  <div class="container">
+    <h2 class="ingredients__headline">
+      성분 다섯 개.<br>
+      <em>전부 발음 가능.</em><br>
+      그게 다임.
+    </h2>
+
+    <div class="ingredients__grid">
+      <div class="ing-card">
+        <div class="ing-card__emoji">🍗</div>
+        <div class="ing-card__name">닭가슴살</div>
+        <div class="ing-card__desc">휴먼그레이드<br>단백질 공급원</div>
+      </div>
+      <div class="ing-card">
+        <div class="ing-card__emoji">🦷</div>
+        <div class="ing-card__name">글루코사민</div>
+        <div class="ing-card__desc">500mg<br>연골 보호</div>
+      </div>
+      <div class="ing-card">
+        <div class="ing-card__emoji">💪</div>
+        <div class="ing-card__name">콘드로이틴</div>
+        <div class="ing-card__desc">관절 유연성<br>지지</div>
+      </div>
+      <div class="ing-card">
+        <div class="ing-card__emoji">🌿</div>
+        <div class="ing-card__name">비타민E</div>
+        <div class="ing-card__desc">항산화<br>면역 지원</div>
+      </div>
+      <div class="ing-card">
+        <div class="ing-card__emoji">🌾</div>
+        <div class="ing-card__name">식이섬유</div>
+        <div class="ing-card__desc">장 건강<br>소화 보조</div>
+      </div>
+    </div>
+
+    <div class="ingredients__no-list">
+      <span class="no-badge">인공 향료</span>
+      <span class="no-badge">색소</span>
+      <span class="no-badge">보존료</span>
+      <span class="no-badge">부산물</span>
+      <span class="no-badge">곡물</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── SUBSCRIPTION CTA ── -->
+<section class="subscription" id="subscription">
+  <div class="container">
+    <div class="subscription__head">
+      <span class="section-label">정기구독</span>
+      <h2 class="section-title">오늘도 챙김 ✓</h2>
+      <p class="section-sub">매달 알아서 오는 한입.<br>언제든 해지 가능. 약정 없음.</p>
+    </div>
+
+    <div class="sub-grid">
+      <div class="sub-card fade-in">
+        <div class="sub-card__type">단품 구매</div>
+        <div class="sub-card__price">14,900<span style="font-size:18px;font-weight:400;">원</span></div>
+        <div class="sub-card__unit">30개입 1회 구매</div>
+        <ul class="sub-card__features">
+          <li class="sub-card__feat">원하는 때 주문</li>
+          <li class="sub-card__feat">무료배송</li>
+          <li class="sub-card__feat">언제든 구독 전환 가능</li>
+        </ul>
+        <button class="sub-card__btn" onclick="addToCart(this)">단품 구매하기</button>
+      </div>
+
+      <div class="sub-card sub-card--featured fade-in">
+        <div class="sub-card__crown">첫 달 9,900원</div>
+        <div class="sub-card__type">정기구독</div>
+        <div class="sub-card__price">12,900<span style="font-size:18px;font-weight:400;">원/월</span></div>
+        <div class="sub-card__unit">약 14% 할인 · 자동 배송</div>
+        <ul class="sub-card__features">
+          <li class="sub-card__feat">매달 자동 배송</li>
+          <li class="sub-card__feat">무료배송</li>
+          <li class="sub-card__feat">언제든 해지 가능</li>
+          <li class="sub-card__feat">신제품 샘플 먼저 제공</li>
+        </ul>
+        <button class="sub-card__btn" onclick="addToCart(this)">구독 시작하기</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── REVIEWS / UGC ── -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div class="reviews__head">
+      <div class="reviews__hashtag">#오늘도한입챙겼어</div>
+      <div class="reviews__summary">
+        <span class="reviews__stars">★★★★★</span>
+        <span>4.8</span>
+      </div>
+      <p class="reviews__sub">집사들의 진짜 후기</p>
+    </div>
+
+    <div class="reviews__grid">
+      <div class="review-card">
+        <div class="review-card__top">
+          <div class="review-card__avatar">🐶</div>
+          <div class="review-card__info">
+            <div class="review-card__name">말티즈 콩이 엄마</div>
+            <div class="review-card__stars">★★★★★</div>
+          </div>
+        </div>
+        <p class="review-card__text">
+          콩이가 영양제는 절대 안 먹었는데 한입 조인트는 알아서 먹어요. 진짜. 숨겨도 찾아서 먹음. 3주 됐는데 산책 후에 다리 절뚝거림이 확실히 줄었어요.
+        </p>
+        <div class="review-card__meta">
+          <span class="review-card__product">한입 조인트</span>
+          <span>3주 사용</span>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-card__top">
+          <div class="review-card__avatar">🐕</div>
+          <div class="review-card__info">
+            <div class="review-card__name">포메 하루 아빠</div>
+            <div class="review-card__stars">★★★★★</div>
+          </div>
+        </div>
+        <p class="review-card__text">
+          성분 보고 구매 결정했어요. 다섯 개밖에 없는데 다 알아들을 수 있는 이름이에요. 이게 왜 이렇게 드문 건지. 이번에 스킨코트도 추가했습니다.
+        </p>
+        <div class="review-card__meta">
+          <span class="review-card__product">한입 조인트</span>
+          <span>2개월 사용</span>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-card__top">
+          <div class="review-card__avatar">🐾</div>
+          <div class="review-card__info">
+            <div class="review-card__name">치와와 모찌 집사</div>
+            <div class="review-card__stars">★★★★☆</div>
+          </div>
+        </div>
+        <p class="review-card__text">
+          정기구독 시작했는데 매달 알아서 오니까 까먹을 일이 없어요. 루틴이 됐어요. #오늘도한입챙겼어 ✓
+        </p>
+        <div class="review-card__meta">
+          <span class="review-card__product">한입 조인트</span>
+          <span>정기구독 중</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BRAND STORY ── -->
+<section class="story" id="story">
+  <div class="container">
+    <div class="story__inner">
+
+      <div class="story__visual fade-in">
+        <div class="story__quote-big">🐾</div>
+        <div class="story__quote-lines">
+          영양제를 사서 줬다. <strong>안 먹었다.</strong><br>
+          분말을 뿌렸다. <strong>골라 먹었다.</strong><br>
+          처방식을 샀다. <strong>한 번 먹고 끝.</strong>
+        </div>
+        <div class="story__quote-result">"간식처럼 먹는 건강 관리는 왜 없지?"</div>
+      </div>
+
+      <div class="story__text">
+        <span class="section-label">브랜드 스토리</span>
+        <h2 class="section-title">거기서<br>시작됐다.</h2>
+        <p class="story__body">
+          한입은 반려동물 보호자의 <strong>반복된 실패</strong>에서 태어났습니다.<br><br>
+          "맛있는 건 건강에 별로이고, 건강한 건 안 먹는다." — 이 양자택일이 이상했습니다.<br><br>
+          그래서 만들었습니다. <strong>간식 기호성 + 영양제 효능.</strong><br>
+          성분은 다섯 개로 제한했고, 전부 발음 가능한 것만 골랐습니다.
+        </p>
+        <p class="story__body">
+          MZ 세대가 자기 자신에게 하는 이너뷰티 루틴을,<br>
+          반려동물에게도 동일하게. <strong>그게 한입의 미션입니다.</strong>
+        </p>
+        <div class="story__stats">
+          <div class="story__stat fade-in">
+            <div class="story__stat-num">54.6%</div>
+            <div class="story__stat-label">반려견 보호자가 1순위로 먹이는 영양제: 관절</div>
+          </div>
+          <div class="story__stat fade-in">
+            <div class="story__stat-num">3년↑</div>
+            <div class="story__stat-label">기능성 영양제 시장 두 자릿수 성장 지속</div>
+          </div>
+          <div class="story__stat fade-in">
+            <div class="story__stat-num">62.3%</div>
+            <div class="story__stat-label">이미 기능성 영양제를 급여하는 반려인</div>
+          </div>
+          <div class="story__stat fade-in">
+            <div class="story__stat-num">30%+</div>
+            <div class="story__stat-label">목표 재구매율 (3개월)</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="faq__head">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title">궁금한 거 있으면 봐.</h2>
+    </div>
+
+    <ul class="faq__list">
+      <li class="faq-item">
+        <button class="faq-item__q" onclick="toggleFaq(this)">
+          성분이 정말 다섯 개뿐인가요?
+          <span class="faq-item__icon">+</span>
+        </button>
+        <div class="faq-item__a">
+          맞아요. 닭가슴살, 글루코사민, 콘드로이틴, 비타민E, 식이섬유. 이상 끝입니다. 인공 향료, 색소, 보존료, 부산물, 곡물은 넣지 않아요. 패키지 뒷면 QR 코드로 원산지와 제조 과정 확인도 가능합니다.
+        </div>
+      </li>
+      <li class="faq-item">
+        <button class="faq-item__q" onclick="toggleFaq(this)">
+          하루에 몇 개 줘야 하나요?
+          <span class="faq-item__icon">+</span>
+        </button>
+        <div class="faq-item__a">
+          소형견(3~7kg) 기준 하루 1~2개입니다. 간식으로 줘도 되고, 밥 위에 올려줘도 돼요. 30개입이 약 1개월분이에요.
+        </div>
+      </li>
+      <li class="faq-item">
+        <button class="faq-item__q" onclick="toggleFaq(this)">
+          정기구독은 언제든 해지할 수 있나요?
+          <span class="faq-item__icon">+</span>
+        </button>
+        <div class="faq-item__a">
+          네. 약정 없어요. 다음 배송일 3일 전까지 카카오 채널로 말씀해 주시면 됩니다. 위약금 같은 거 없습니다.
+        </div>
+      </li>
+      <li class="faq-item">
+        <button class="faq-item__q" onclick="toggleFaq(this)">
+          강아지가 안 먹으면 어떡하나요?
+          <span class="faq-item__icon">+</span>
+        </button>
+        <div class="faq-item__a">
+          소프트 츄라서 기호성이 높아요. 그래도 안 먹으면 7일 내 전액 환불해 드립니다. 사진 찍어서 카카오 채널로 보내주세요. 군말 없이 드립니다.
+        </div>
+      </li>
+      <li class="faq-item">
+        <button class="faq-item__q" onclick="toggleFaq(this)">
+          고양이한테 강아지 제품 줘도 되나요?
+          <span class="faq-item__icon">+</span>
+        </button>
+        <div class="faq-item__a">
+          안 돼요. 강아지와 고양이는 필요한 영양소가 달라요. 고양이는 타우린이 필수인데 강아지 제품에는 없어요. 꼭 종(種)에 맞는 제품을 사용해 주세요.
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ── NEWSLETTER ── -->
+<section class="newsletter" id="newsletter">
+  <div class="container">
+    <div class="newsletter__inner">
+      <div class="newsletter__text">
+        <h3 class="newsletter__title">한입 챙기는 집사 모임 🐾</h3>
+        <p class="newsletter__sub">신제품 출시, 할인 소식, 반려동물 건강 팁 — 스팸 없이 꼭 필요한 것만.</p>
+      </div>
+      <form class="newsletter__form" onsubmit="handleNewsletter(event)">
+        <input type="email" class="newsletter__input" placeholder="이메일 주소를 입력해 주세요">
+        <button type="submit" class="newsletter__btn">구독하기</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <div class="footer__logo">
+          hanip<span class="footer__logo-dot"></span>
+        </div>
+        <p class="footer__tagline">
+          반려동물 기능성 클린 간식.<br>
+          성분 다섯 개. 전부 발음 가능.
+        </p>
+        <div class="footer__socials">
+          <a href="#" class="footer__social" aria-label="인스타그램">📸</a>
+          <a href="#" class="footer__social" aria-label="스마트스토어">🛒</a>
+          <a href="#" class="footer__social" aria-label="카카오채널">💬</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer__col-title">제품</div>
+        <ul class="footer__links">
+          <li><a href="#lineup">한입 조인트</a></li>
+          <li><a href="#lineup">한입 스킨코트</a></li>
+          <li><a href="#lineup">한입 거트</a></li>
+          <li><a href="#lineup">한입 카밍</a></li>
+          <li><a href="#lineup">한입 시니어</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer__col-title">브랜드</div>
+        <ul class="footer__links">
+          <li><a href="#story">브랜드 스토리</a></li>
+          <li><a href="#ingredients">성분 철학</a></li>
+          <li><a href="#subscription">정기구독</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© 2025 한입(HANIP). All rights reserved.</span>
+      <span class="footer__slogan">"오늘도 한입 챙겼어?"</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ── QUICK MENU ── -->
+<div class="quick-menu" id="quickMenu" aria-label="빠른 메뉴">
+  <button class="quick-btn" onclick="window.open('#','_blank')" aria-label="카카오 채널">
+    💬
+    <span class="quick-btn__label">카카오 채널</span>
+  </button>
+  <button class="quick-btn" onclick="window.open('#','_blank')" aria-label="인스타그램">
+    📸
+    <span class="quick-btn__label">인스타그램</span>
+  </button>
+  <button class="quick-btn quick-btn--top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="맨 위로">
+    ▲
+    <span class="quick-btn__label">맨 위로</span>
+  </button>
+</div>
+
+<script src="main-hanip.js"></script>
+</body>
+</html>

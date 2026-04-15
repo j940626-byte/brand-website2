@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>해양마루 — 신선한 수산물 직배송</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="logo">
+        <span class="logo__icon">🌊</span>
+        <span class="logo__text">해양마루</span>
+      </a>
+      <nav class="nav">
+        <a href="#featured">추천 상품</a>
+        <a href="#category">카테고리</a>
+        <a href="#origin">산지 직배송</a>
+        <a href="#review">고객 후기</a>
+      </nav>
+      <div class="header__actions">
+        <button class="btn-icon" aria-label="검색">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+        <button class="btn-icon" aria-label="장바구니">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-badge">3</span>
+        </button>
+        <a href="#" class="btn btn--outline">로그인</a>
+      </div>
+      <button class="menu-toggle" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero__bg">
+      <div class="hero__wave hero__wave--1"></div>
+      <div class="hero__wave hero__wave--2"></div>
+      <div class="hero__wave hero__wave--3"></div>
+    </div>
+    <div class="container hero__content">
+      <p class="hero__badge">🦞 오늘 잡아 오늘 배송</p>
+      <h1 class="hero__title">
+        산지에서 바로<br />
+        <span class="highlight">신선한 수산물</span>을<br />
+        식탁까지
+      </h1>
+      <p class="hero__desc">
+        제주, 통영, 여수, 완도의 어민들이 직접 잡아 올린<br />
+        최상급 수산물을 당일 수확 당일 배송해 드립니다.
+      </p>
+      <div class="hero__cta">
+        <a href="#featured" class="btn btn--primary btn--lg">지금 주문하기</a>
+        <a href="#origin" class="btn btn--ghost btn--lg">산지 알아보기</a>
+      </div>
+      <div class="hero__stats">
+        <div class="stat">
+          <strong>12,000+</strong>
+          <span>누적 고객</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <strong>98%</strong>
+          <span>만족도</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <strong>당일</strong>
+          <span>산지 직배송</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero__fish-decoration">
+      <div class="fish fish--1">🐟</div>
+      <div class="fish fish--2">🦐</div>
+      <div class="fish fish--3">🦀</div>
+      <div class="fish fish--4">🐙</div>
+    </div>
+  </section>
+
+  <!-- ===== TRUST BAR ===== -->
+  <section class="trust-bar">
+    <div class="container trust-bar__inner">
+      <div class="trust-item">
+        <span class="trust-item__icon">🧊</span>
+        <div>
+          <strong>냉장·냉동 전용 포장</strong>
+          <p>신선도 유지 스티로폼 + 드라이아이스</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-item__icon">🚚</span>
+        <div>
+          <strong>오전 주문 당일 출고</strong>
+          <p>오전 11시 이전 주문 시 당일 발송</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-item__icon">🔄</span>
+        <div>
+          <strong>100% 교환·환불 보장</strong>
+          <p>품질 이상 시 즉시 처리</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-item__icon">🌿</span>
+        <div>
+          <strong>친환경 양식·자연산</strong>
+          <p>HACCP 인증 파트너 어가</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CATEGORY ===== -->
+  <section class="section category" id="category">
+    <div class="container">
+      <h2 class="section__title">카테고리</h2>
+      <p class="section__sub">원하시는 수산물 종류를 선택해 보세요</p>
+      <div class="category__grid">
+        <a href="#" class="category-card">
+          <div class="category-card__emoji">🐟</div>
+          <strong>생선류</strong>
+          <span>광어, 우럭, 방어</span>
+        </a>
+        <a href="#" class="category-card">
+          <div class="category-card__emoji">🦐</div>
+          <strong>새우·갑각류</strong>
+          <span>대하, 랍스터, 게</span>
+        </a>
+        <a href="#" class="category-card">
+          <div class="category-card__emoji">🦪</div>
+          <strong>조개·패류</strong>
+          <span>전복, 굴, 홍합</span>
+        </a>
+        <a href="#" class="category-card">
+          <div class="category-card__emoji">🐙</div>
+          <strong>연체류</strong>
+          <span>문어, 오징어, 낙지</span>
+        </a>
+        <a href="#" class="category-card">
+          <div class="category-card__emoji">🌊</div>
+          <strong>해조류</strong>
+          <span>미역, 다시마, 김</span>
+        </a>
+        <a href="#" class="category-card">
+          <div class="category-card__emoji">🥫</div>
+          <strong>건어물·가공품</strong>
+          <span>멸치, 황태, 명란</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURED PRODUCTS ===== -->
+  <section class="section featured" id="featured">
+    <div class="container">
+      <div class="section__header">
+        <div>
+          <h2 class="section__title">이번 주 추천 상품</h2>
+          <p class="section__sub">제철 맞은 최고 품질의 수산물을 특가로 만나보세요</p>
+        </div>
+        <a href="#" class="btn btn--outline">전체 보기</a>
+      </div>
+      <div class="products__grid">
+
+        <div class="product-card product-card--hot">
+          <div class="product-card__badge">BEST</div>
+          <div class="product-card__img">🐠</div>
+          <div class="product-card__body">
+            <span class="product-card__origin">제주산</span>
+            <h3>제주 자연산 광어</h3>
+            <p class="product-card__desc">청정 제주 바다에서 자란 싱싱한 자연산 광어. 회로 즐기기 좋은 최상급 사이즈.</p>
+            <div class="product-card__price">
+              <s>68,000원</s>
+              <strong>54,000원</strong>
+              <span class="discount">20%↓</span>
+            </div>
+            <button class="btn btn--primary btn--full">장바구니 담기</button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card__badge product-card__badge--new">NEW</div>
+          <div class="product-card__img">🦞</div>
+          <div class="product-card__body">
+            <span class="product-card__origin">완도산</span>
+            <h3>완도 활 전복 (특대)</h3>
+            <p class="product-card__desc">완도 청정 해역에서 3년 이상 키운 쫄깃한 전복. 한 마리 무게 150g 이상 보장.</p>
+            <div class="product-card__price">
+              <strong>42,000원</strong>
+            </div>
+            <button class="btn btn--primary btn--full">장바구니 담기</button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card__img">🦀</div>
+          <div class="product-card__body">
+            <span class="product-card__origin">통영산</span>
+            <h3>통영 살아있는 꽃게</h3>
+            <p class="product-card__desc">통영 앞바다 싱싱한 활 꽃게. 꽃게탕, 꽃게찜에 최적화된 암꽃게 선별 판매.</p>
+            <div class="product-card__price">
+              <s>38,000원</s>
+              <strong>29,800원</strong>
+              <span class="discount">21%↓</span>
+            </div>
+            <button class="btn btn--primary btn--full">장바구니 담기</button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card__img">🐙</div>
+          <div class="product-card__body">
+            <span class="product-card__origin">여수산</span>
+            <h3>여수 자연산 낙지</h3>
+            <p class="product-card__desc">여수 갯벌에서 바로 잡아 올린 살아있는 자연산 낙지. 낙지볶음, 연포탕에 제격.</p>
+            <div class="product-card__price">
+              <strong>35,000원</strong>
+            </div>
+            <button class="btn btn--primary btn--full">장바구니 담기</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ORIGIN SECTION ===== -->
+  <section class="section origin" id="origin">
+    <div class="container origin__inner">
+      <div class="origin__text">
+        <p class="origin__eyebrow">🗺️ 산지 직배송</p>
+        <h2>어민에서 식탁까지<br /><span class="highlight">중간 유통 없이</span></h2>
+        <p class="origin__desc">
+          해양마루는 전국 4대 수산 산지 — 제주, 통영, 여수, 완도의
+          HACCP 인증 어가와 직접 계약합니다. 중간 도매상 없이
+          어민에서 소비자에게 바로 연결되어 신선도와 가격 모두 잡았습니다.
+        </p>
+        <ul class="origin__list">
+          <li>
+            <span class="origin__dot"></span>
+            <strong>제주</strong> — 광어, 방어, 한치
+          </li>
+          <li>
+            <span class="origin__dot"></span>
+            <strong>통영</strong> — 굴, 꽃게, 멍게
+          </li>
+          <li>
+            <span class="origin__dot"></span>
+            <strong>여수</strong> — 낙지, 갯장어, 키조개
+          </li>
+          <li>
+            <span class="origin__dot"></span>
+            <strong>완도</strong> — 전복, 다시마, 미역
+          </li>
+        </ul>
+        <a href="#" class="btn btn--primary">파트너 어가 보기</a>
+      </div>
+      <div class="origin__map">
+        <div class="map-card map-card--jeju">
+          <span>🏝️</span>
+          <strong>제주</strong>
+        </div>
+        <div class="map-card map-card--tongyeong">
+          <span>⚓</span>
+          <strong>통영</strong>
+        </div>
+        <div class="map-card map-card--yeosu">
+          <span>🐚</span>
+          <strong>여수</strong>
+        </div>
+        <div class="map-card map-card--wando">
+          <span>🌊</span>
+          <strong>완도</strong>
+        </div>
+        <div class="map-bg">🇰🇷</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REVIEWS ===== -->
+  <section class="section reviews" id="review">
+    <div class="container">
+      <h2 class="section__title">고객 후기</h2>
+      <p class="section__sub">12,000명의 고객이 직접 작성한 솔직한 후기</p>
+      <div class="reviews__grid">
+
+        <div class="review-card">
+          <div class="review-card__stars">★★★★★</div>
+          <p>"광어회를 집에서 이렇게 신선하게 먹을 수 있다니 놀라웠어요. 배송도 빠르고 포장 상태가 완벽했습니다. 다음에도 꼭 재주문할게요!"</p>
+          <div class="review-card__author">
+            <div class="review-card__avatar">김</div>
+            <div>
+              <strong>김**님</strong>
+              <span>제주 자연산 광어 구매</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-card__stars">★★★★★</div>
+          <p>"전복이 정말 크고 싱싱해요! 죽 끓여 먹었는데 아이들이 너무 좋아했습니다. 산지 직배송이라 그런지 퀄리티가 남달라요."</p>
+          <div class="review-card__author">
+            <div class="review-card__avatar">이</div>
+            <div>
+              <strong>이**님</strong>
+              <span>완도 활 전복 구매</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-card__stars">★★★★☆</div>
+          <p>"꽃게가 살아서 도착했어요! 꽃게찜 해먹었는데 살이 꽉 차 있고 달달했습니다. 포장도 꼼꼼하고 드라이아이스도 충분히 들어있었어요."</p>
+          <div class="review-card__author">
+            <div class="review-card__avatar">박</div>
+            <div>
+              <strong>박**님</strong>
+              <span>통영 활 꽃게 구매</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NEWSLETTER ===== -->
+  <section class="newsletter">
+    <div class="container newsletter__inner">
+      <div>
+        <h2>🐟 제철 수산물 알림 받기</h2>
+        <p>매주 제철 수산물과 특가 정보를 이메일로 보내드립니다</p>
+      </div>
+      <form class="newsletter__form">
+        <input type="email" placeholder="이메일 주소를 입력해 주세요" />
+        <button type="submit" class="btn btn--primary">구독하기</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#" class="logo">
+          <span class="logo__icon">🌊</span>
+          <span class="logo__text">해양마루</span>
+        </a>
+        <p>신선한 바다의 맛을 식탁까지.<br />어민과 소비자를 잇는 수산물 직거래 플랫폼</p>
+        <div class="footer__social">
+          <a href="#" aria-label="인스타그램">📷</a>
+          <a href="#" aria-label="유튜브">▶️</a>
+          <a href="#" aria-label="카카오톡">💬</a>
+        </div>
+      </div>
+      <div class="footer__links">
+        <div>
+          <h4>쇼핑</h4>
+          <a href="#">신상품</a>
+          <a href="#">베스트</a>
+          <a href="#">특가 세일</a>
+          <a href="#">산지 직송</a>
+        </div>
+        <div>
+          <h4>고객 지원</h4>
+          <a href="#">공지사항</a>
+          <a href="#">FAQ</a>
+          <a href="#">1:1 문의</a>
+          <a href="#">교환·반품</a>
+        </div>
+        <div>
+          <h4>회사 소개</h4>
+          <a href="#">해양마루 소개</a>
+          <a href="#">파트너 어가</a>
+          <a href="#">채용정보</a>
+          <a href="#">개인정보처리방침</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container">
+        <p>© 2026 해양마루. All rights reserved. | 사업자등록번호: 123-45-67890 | 통신판매업신고: 제2026-서울-0001호</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
